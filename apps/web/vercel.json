@@ -1,19 +1,32 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "labs.html", "use": "@vercel/static" },
-    { "src": "fonts/**", "use": "@vercel/static" },
-    { "src": "assets/**", "use": "@vercel/static" },
-    { "src": "sweetory/**", "use": "@vercel/static" },
-    { "src": "triples/**", "use": "@vercel/static" }
+    {"src": "index.html", "use": "@vercel/static"},
+    {"src": "labs.html", "use": "@vercel/static"},
+    {"src": "404.html", "use": "@vercel/static"},
+    {"src": "favicon.svg", "use": "@vercel/static"},
+    {"src": "apple-touch-icon.png", "use": "@vercel/static"},
+    {"src": "robots.txt", "use": "@vercel/static"},
+    {"src": "sitemap.xml", "use": "@vercel/static"},
+    {"src": "static/**", "use": "@vercel/static"},
+    {"src": "ar/**", "use": "@vercel/static"},
+    {"src": "privacy/**", "use": "@vercel/static"},
+    {"src": "terms/**", "use": "@vercel/static"},
+    {"src": "refunds/**", "use": "@vercel/static"},
+    {"src": "cookies/**", "use": "@vercel/static"},
+    {"src": "fonts/**", "use": "@vercel/static"},
+    {"src": "assets/**", "use": "@vercel/static"},
+    {"src": "sweetory/**", "use": "@vercel/static"},
+    {"src": "triples/**", "use": "@vercel/static"}
   ],
   "routes": [
-    { "src": "/(fonts|assets)/(.*)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
-    { "handle": "filesystem" },
-    { "src": "/labs/?", "dest": "/labs.html" },
-    { "src": "/sweetory/?", "dest": "/sweetory/index.html" },
-    { "src": "/triples/?", "dest": "/triples/index.html" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {"src": "/(.*)", "headers": {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN"}, "continue": true},
+    {"src": "/(fonts|assets)/(.*)", "headers": {"Cache-Control": "public, max-age=31536000, immutable"}, "continue": true},
+    {"handle": "filesystem"},
+    {"src": "/", "dest": "/index.html"},
+    {"src": "/labs/?", "dest": "/labs.html"},
+    {"src": "/(ar|sweetory|triples|privacy|terms|refunds|cookies)/?", "dest": "/$1/index.html"},
+    {"src": "/ar/(privacy|terms|refunds|cookies)/?", "dest": "/ar/$1/index.html"},
+    {"src": "/(.*)", "status": 404, "dest": "/404.html"}
   ]
 }

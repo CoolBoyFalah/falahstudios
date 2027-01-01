@@ -174,6 +174,7 @@ html[lang=ar] .btn,html[lang=ar] .lang,html[lang=ar] .back{font-family:var(--ar)
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;transform:none}
 }
+.agree{display:flex;margin-top:16px;gap:10px;align-items:center;flex-basis:100%;font-size:16px;cursor:pointer}.agree input[type=checkbox]{width:20px;height:20px;min-width:0;padding:0;margin:0;flex:none;accent-color:#f2a31b}.agree a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -261,6 +262,7 @@ html[lang=ar] .btn,html[lang=ar] .lang,html[lang=ar] .back{font-family:var(--ar)
           <input type="email" name="email" required autocomplete="email" placeholder="Your email" data-i18n-ph="j.ph" aria-label="Your email">
           <button class="btn btn-amber" type="submit" data-i18n="j.btn">Get early access</button>
         </form>
+        <label class="agree"><input type="checkbox" id="agree" form="early" required><span data-i18n="j.ok">I agree to the <a href="/privacy">Privacy Policy</a>.</span></label>
         <p class="note" data-i18n="j.note">One email when there is something to show. That's it.</p>
       </div>
       <div class="idea reveal">
@@ -297,7 +299,7 @@ html[lang=ar] .btn,html[lang=ar] .lang,html[lang=ar] .back{font-family:var(--ar)
     "p3.t": "للجميع", "p3.p": "بعضها نبيعه، وبعضها نهديه لمن يحتاجه أكثر.",
     "g.h2": "بعضها سنبيعه.<br><em>وبعضها سنهديه.</em>",
     "g.p": "التقنية الجيدة يجب أن تصل لمن يحتاجها أكثر، لا لمن يقدر على ثمنها فقط. هذه الفكرة جزء من فلاح لابز منذ اليوم الأول.",
-    "j.h2": "كن أول من يعرف.", "j.ph": "بريدك الإلكتروني", "j.btn": "احصل على وصول مبكر", "j.note": "رسالة واحدة عندما يكون لدينا ما نعرضه. فقط.",
+    "j.h2": "كن أول من يعرف.", "j.ph": "بريدك الإلكتروني", "j.btn": "احصل على وصول مبكر", "j.ok": "أوافق على <a href=\"/ar/privacy\">سياسة الخصوصية</a>.", "j.note": "رسالة واحدة عندما يكون لدينا ما نعرضه. فقط.",
     "i.t": "عندك مشكلة يمكن لجهاز أن يحلها؟", "i.p": "أخبرنا. أفضل الأجهزة تبدأ بمشكلة حقيقية، وقد تكون مشكلتك هي ما نبنيه بعد ذلك.", "i.btn": "أخبرنا عبر واتساب",
     "f.c": "فلاح لابز جزء من فلاح ستوديوز · أبوظبي، الإمارات", "f.home": "فلاح ستوديوز",
   };
