@@ -12,12 +12,17 @@ export function cx(...classes: Array<string | false | null | undefined>) {
 
 // ---------- Layout ----------
 
+/** The saffron selection box from the brand. Its parent needs `relative`. */
+export function Selected() {
+  return <span className="os-select" aria-hidden><i /><i /><i /><i /></span>;
+}
+
 export function PageHeader({ kicker, title, subtitle, actions }: { kicker: string; title: string; subtitle?: string; actions?: ReactNode }) {
   return (
     <header className="flex flex-col gap-5 pb-8 pt-2 sm:flex-row sm:items-end sm:justify-between">
       <div className="animate-fade-up">
         <p className="os-kicker">{kicker}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{title}</h1>
+        <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-2 max-w-xl text-sm leading-6 text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -61,14 +66,14 @@ export function Button({
       className={cx(
         "inline-flex items-center justify-center gap-2 rounded-xl font-semibold disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "h-9 px-3 text-xs" : "h-11 px-5 text-[13px]",
-        variant === "primary" && "os-amber-button",
+        variant === "primary" && "os-button",
         variant === "quiet" && "os-quiet-button",
         variant === "ghost" && "text-muted transition hover:bg-fg/5 hover:text-fg",
         variant === "danger" && "border border-danger/30 bg-danger/10 text-danger transition hover:bg-danger/15",
         className
       )}
     >
-      {loading && <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-e-transparent" />}
+      {loading && <span className="h-3.5 w-3.5 animate-spin rounded-[50%] border-2 border-current border-e-transparent" />}
       {children}
     </button>
   );
@@ -96,7 +101,7 @@ export function Field({ label, hint, error, children, className }: { label: stri
     <div className={className}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="text-xs font-medium text-muted">{label}</label>
-        {hint && <span className="text-[11px] text-faint">{hint}</span>}
+        {hint && <span className="text-xs text-faint">{hint}</span>}
       </div>
       {children(id)}
       {error && <p className="mt-1.5 text-xs text-danger">{error}</p>}
@@ -141,12 +146,12 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           onClick={() => onChange(option.value)}
           className={cx(
             "flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition",
-            value === option.value ? "bg-gold text-[#140d03] shadow-[0_6px_18px_rgba(232,160,32,0.25)]" : "text-muted hover:text-fg"
+            value === option.value ? "bg-accent text-ink" : "text-muted hover:text-fg"
           )}
         >
           {option.label}
           {option.count !== undefined && (
-            <span className={cx("rounded-md px-1.5 text-[10px] tabular-nums", value === option.value ? "bg-black/15" : "bg-fg/5")}>{option.count}</span>
+            <span className={cx("rounded-md px-1.5 text-xs tabular-nums", value === option.value ? "bg-black/15" : "bg-fg/5")}>{option.count}</span>
           )}
         </button>
       ))}
@@ -156,13 +161,13 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 export function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (checked: boolean) => void; label: string; description?: string }) {
   return (
-    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 rounded-xl border border-line bg-bg/40 p-4 text-start transition hover:border-gold/30">
+    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 rounded-xl border border-line bg-bg/40 p-4 text-start transition hover:border-accent/30">
       <span>
         <span className="block text-sm font-medium">{label}</span>
         {description && <span className="mt-1 block text-xs text-muted">{description}</span>}
       </span>
-      <span className={cx("relative h-6 w-11 shrink-0 rounded-full transition", checked ? "bg-gold" : "bg-fg/15")}>
-        <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", checked ? "start-[22px]" : "start-0.5")} />
+      <span className={cx("relative h-6 w-11 shrink-0 rounded-full transition", checked ? "bg-accent" : "bg-fg/15")}>
+        <span className={cx("absolute top-0.5 h-5 w-5 transition-all", checked ? "start-[22px] bg-ink" : "start-0.5 bg-muted")} />
       </span>
     </button>
   );
@@ -171,7 +176,7 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
 // ---------- Status ----------
 
 const statusStyles: Record<Status, string> = {
-  pending: "border-gold/30 bg-gold/10 text-gold-text",
+  pending: "border-accent bg-accent text-ink",
   confirmed: "border-info/30 bg-info/10 text-info",
   completed: "border-success/30 bg-success/10 text-success",
   cancelled: "border-line bg-fg/5 text-faint line-through decoration-1",
@@ -180,7 +185,7 @@ const statusStyles: Record<Status, string> = {
 export function StatusPill({ status }: { status: Status }) {
   const { t } = usePreferences();
   return (
-    <span className={cx("inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] font-medium", statusStyles[status])}>
+    <span className={cx("inline-flex h-6 items-center rounded-full border px-2.5 text-xs font-medium", statusStyles[status])}>
       {t(`status.${status}`)}
     </span>
   );
@@ -196,7 +201,7 @@ export function StatusSelect({ value, onChange, disabled, label }: { value: Stat
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value as Status)}
-        className={cx("h-7 cursor-pointer appearance-none rounded-full border pe-7 ps-3 text-[11px] font-medium outline-none transition disabled:opacity-50", statusStyles[value])}
+        className={cx("h-7 cursor-pointer appearance-none rounded-full border pe-7 ps-3 text-xs font-medium outline-none transition disabled:opacity-50", statusStyles[value])}
       >
         {STATUSES.map((status) => (
           <option key={status} value={status} className="bg-surface text-fg">{t(`status.${status}`)}</option>
@@ -211,8 +216,8 @@ export function StatusSelect({ value, onChange, disabled, label }: { value: Stat
 
 export function EmptyState({ title, hint, action, icon }: { title: string; hint?: string; action?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed border-gold/15 bg-gold/[0.025] px-6 py-12 text-center">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/20 bg-gold/10 text-gold-text">{icon ?? <Icon.Spark />}</span>
+    <div className="flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-bg/40 px-6 py-12 text-center">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-ink">{icon ?? <Icon.Spark />}</span>
       <p className="mt-4 text-sm font-medium">{title}</p>
       {hint && <p className="mt-1 max-w-sm text-xs leading-5 text-muted">{hint}</p>}
       {action && <div className="mt-5">{action}</div>}
@@ -275,11 +280,11 @@ export function Sheet({ open, onClose, title, kicker, children, footer }: { open
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
-      <button type="button" aria-label={t("common.close")} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <button type="button" aria-label={t("common.close")} className="absolute inset-0 bg-bg/80" onClick={onClose} />
       <div
         ref={panelRef}
         style={{ ["--slide-from" as string]: language === "ar" ? "-100%" : "100%" }}
-        className="relative flex h-full w-full max-w-lg animate-slide-in flex-col border-s border-gold/20 bg-surface shadow-2xl"
+        className="relative flex h-full w-full max-w-lg animate-slide-in flex-col border-s-2 border-accent bg-surface"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
           <div>
@@ -345,8 +350,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-5 z-[60] flex flex-col items-center gap-2 px-4">
         {toasts.map((toast) => (
-          <div key={toast.id} className={cx("pointer-events-auto flex animate-fade-up items-center gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-2xl backdrop-blur-xl", toast.tone === "success" ? "border-gold/30 bg-surface/95" : "border-danger/30 bg-surface/95 text-danger")}>
-            {toast.tone === "success" ? <Icon.Check size={16} className="text-gold-text" /> : <Icon.Alert size={16} />}
+          <div key={toast.id} className={cx("pointer-events-auto flex animate-fade-up items-center gap-2.5 rounded-xl border px-4 py-3 text-sm", toast.tone === "success" ? "border-accent bg-surface" : "border-danger bg-surface text-danger")}>
+            {toast.tone === "success" ? <Icon.Check size={16} className="text-accent-text" /> : <Icon.Alert size={16} />}
             {toast.message}
           </div>
         ))}
@@ -387,7 +392,7 @@ export function useDebounced<T>(value: T, delay = 300) {
 export function Avatar({ name, className }: { name: string; className?: string }) {
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "·";
   return (
-    <span className={cx("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gradient-to-br from-gold/20 to-gold/5 text-xs font-semibold text-gold-text", className)}>
+    <span className={cx("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-bg text-xs font-bold text-fg", className)}>
       {initials}
     </span>
   );

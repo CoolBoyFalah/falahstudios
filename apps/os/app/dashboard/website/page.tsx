@@ -55,23 +55,22 @@ function Preview({ site }: { site: Website }) {
   ].filter((c) => c.value);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
+    <div className="overflow-hidden rounded-2xl border border-line bg-bg">
       <div className="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-fg/15" /><span className="h-2.5 w-2.5 rounded-full bg-fg/15" /><span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
       </div>
       <div className={cx("transition", !site.published && "opacity-40 grayscale")}>
         {site.announcement.enabled && site.announcement.text && (
-          <div className="flex items-center justify-center gap-2 bg-gold px-4 py-2 text-center text-xs font-medium text-[#140d03]">
+          <div className="flex items-center justify-center gap-2 bg-accent px-4 py-2 text-center text-xs font-medium text-ink">
             <Icon.Megaphone size={14} className="shrink-0" />{site.announcement.text}
           </div>
         )}
         <div className="relative px-6 py-9">
-          <div className="pointer-events-none absolute -end-10 -top-10 h-40 w-40 rounded-full bg-gold/15 blur-3xl" />
           <p className="os-kicker relative">{site.businessName || t("website.placeholderName")}</p>
-          <h3 className="relative mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em]">{site.tagline || t("website.placeholderTagline")}</h3>
-          <p className="relative mt-3 line-clamp-4 whitespace-pre-line text-sm leading-6 text-muted">{site.description || t("website.placeholderDescription")}</p>
+          <h3 dir="auto" className="relative mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em]">{site.tagline || t("website.placeholderTagline")}</h3>
+          <p dir="auto" className="relative mt-3 line-clamp-4 whitespace-pre-line text-sm leading-6 text-muted">{site.description || t("website.placeholderDescription")}</p>
           {today && (
-            <p className="relative mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] text-muted">
+            <p className="relative mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
               <span className={cx("h-1.5 w-1.5 rounded-full", today.closed ? "bg-faint" : "bg-success")} />
               {today.closed ? t("website.closedToday") : t("website.openNow", { open: today.open, close: today.close })}
             </p>
@@ -79,7 +78,7 @@ function Preview({ site }: { site: Website }) {
           {contacts.length > 0 && (
             <ul className="relative mt-5 space-y-2 border-t border-line pt-4 text-xs text-muted">
               {contacts.map(({ icon: ContactIcon, value }) => (
-                <li key={value} className="flex items-center gap-2"><ContactIcon size={14} className="shrink-0 text-gold-text" /><span className="truncate" dir="auto">{value}</span></li>
+                <li key={value} className="flex items-center gap-2"><ContactIcon size={14} className="shrink-0 text-accent-text" /><span className="truncate" dir="auto">{value}</span></li>
               ))}
             </ul>
           )}
@@ -94,7 +93,7 @@ function SearchPreview({ site, slug }: { site: Website; slug?: string }) {
   const title = site.seoTitle || [site.businessName, site.tagline].filter(Boolean).join(" · ") || t("website.placeholderName");
   const description = site.seoDescription || site.description || t("website.placeholderDescription");
   return (
-    <div className="rounded-2xl border border-line bg-white p-5 text-start shadow-xl" dir="auto">
+    <div className="rounded-2xl border border-line bg-white p-5 text-start" dir="auto">
       <p className="truncate text-xs text-[#4d5156]" dir="ltr">falahstudios.com › {slug}</p>
       <p className="mt-1 line-clamp-1 text-lg text-[#1a0dab]">{title}</p>
       <p className="mt-1 line-clamp-2 text-sm leading-5 text-[#4d5156]">{description}</p>
@@ -272,8 +271,8 @@ export default function WebsitePage() {
                       onClick={() => setHours(h.day, { closed: !h.closed })}
                       className="flex items-center gap-2 text-xs text-muted"
                     >
-                      <span className={cx("relative h-5 w-9 shrink-0 rounded-full transition", !h.closed ? "bg-gold" : "bg-fg/15")}>
-                        <span className={cx("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all", !h.closed ? "start-[18px]" : "start-0.5")} />
+                      <span className={cx("relative h-5 w-9 shrink-0 rounded-full transition", !h.closed ? "bg-accent" : "bg-fg/15")}>
+                        <span className={cx("absolute top-0.5 h-4 w-4 transition-all", !h.closed ? "start-[18px] bg-ink" : "start-0.5 bg-muted")} />
                       </span>
                       <span className="w-12 text-start">{h.closed ? t("website.closed") : t("website.open")}</span>
                     </button>
@@ -362,15 +361,15 @@ export default function WebsitePage() {
               label={site.published ? t("website.published") : t("website.hidden")}
               description={t("website.publishedHint")}
             />
-            {data?.slug && <p className="mt-3 font-mono text-[11px] text-faint" dir="ltr">/{data.slug}</p>}
+            {data?.slug && <p className="mt-3 font-mono text-xs text-faint" dir="ltr">/{data.slug}</p>}
           </Panel>
         </div>
       </form>
 
       {dirty && ready && (
         <div className="fixed inset-x-0 bottom-5 z-40 flex justify-center px-4 lg:ps-72">
-          <div className="flex animate-fade-up items-center gap-4 rounded-2xl border border-gold/30 bg-surface/95 py-2.5 pe-2.5 ps-5 shadow-2xl backdrop-blur-xl">
-            <span className="flex items-center gap-2 text-sm"><span className="h-2 w-2 rounded-full bg-gold" />{t("website.unsaved")}</span>
+          <div className="flex animate-fade-up items-center gap-4 rounded-2xl border-2 border-accent bg-surface py-2.5 pe-2.5 ps-5">
+            <span className="flex items-center gap-2 text-sm"><span className="h-2 w-2 rounded-full bg-accent" />{t("website.unsaved")}</span>
             <Button variant="ghost" size="sm" onClick={() => setSite(saved.businessName ? saved : { ...saved, businessName: site.businessName })}>{t("website.discard")}</Button>
             <Button size="sm" onClick={save} loading={saving} disabled={!site.businessName.trim()}>{t("common.save")}</Button>
           </div>

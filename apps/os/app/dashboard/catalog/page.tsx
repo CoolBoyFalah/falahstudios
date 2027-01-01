@@ -223,13 +223,13 @@ export default function CatalogPage() {
                 {items.map((item) => (
                   <div key={item._id} className={cx("flex items-center gap-4 px-5 py-4 transition", !item.available && "opacity-55")}>
                     <button type="button" onClick={() => openEdit(item)} className="flex min-w-0 flex-1 items-center gap-4 text-start">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/10 text-gold-text">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-bg text-accent">
                         {item.type === "service" ? <Icon.Calendar size={17} /> : <Icon.Tag size={17} />}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
                           <span className="truncate text-sm font-medium">{item.name}</span>
-                          {item.featured && <Icon.Star size={13} className="shrink-0 fill-current text-gold-text" aria-label={t("catalog.featured")} />}
+                          {item.featured && <Icon.Star size={13} className="shrink-0 fill-current text-accent" aria-label={t("catalog.featured")} />}
                         </span>
                         <span className="mt-0.5 block truncate text-xs text-faint">
                           {item.type === "service" ? t("catalog.service") : t("catalog.product")}
@@ -246,9 +246,9 @@ export default function CatalogPage() {
                       aria-label={`${t("catalog.available")}: ${item.name}`}
                       title={item.available ? t("catalog.available") : t("catalog.unavailable")}
                       onClick={() => toggleAvailable(item)}
-                      className={cx("relative h-6 w-11 shrink-0 rounded-full transition", item.available ? "bg-gold" : "bg-fg/15")}
+                      className={cx("relative h-6 w-11 shrink-0 rounded-full transition", item.available ? "bg-accent" : "bg-fg/15")}
                     >
-                      <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", item.available ? "start-[22px]" : "start-0.5")} />
+                      <span className={cx("absolute top-0.5 h-5 w-5 transition-all", item.available ? "start-[22px] bg-ink" : "start-0.5 bg-muted")} />
                     </button>
                   </div>
                 ))}

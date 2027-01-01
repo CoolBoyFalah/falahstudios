@@ -18,11 +18,11 @@ function CopyValue({ value }: { value: string }) {
       onClick={async () => {
         try { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* clipboard blocked */ }
       }}
-      className="group flex items-center gap-2 font-mono text-sm"
+      className="group flex min-h-7 items-center gap-2 font-mono text-sm"
       dir="ltr"
     >
       {value}
-      <span className="text-faint transition group-hover:text-gold-text">{copied ? <Icon.Check size={14} /> : <Icon.Copy size={14} />}</span>
+      <span className="text-faint transition group-hover:text-accent-text">{copied ? <Icon.Check size={14} /> : <Icon.Copy size={14} />}</span>
       <span className="sr-only">{copied ? t("common.copied") : t("common.copy")}</span>
     </button>
   );
@@ -148,7 +148,7 @@ export default function SettingsPage() {
               [t("settings.memberSince"), data ? date(data.createdAt, "date") : undefined],
             ].map(([label, value], index) => (
               <div key={label} className="rounded-xl border border-line/70 bg-bg/40 p-4">
-                <dt className="text-[11px] text-faint">{label}</dt>
+                <dt className="text-xs text-faint">{label}</dt>
                 <dd className="mt-1.5">{value ? (index < 2 ? <CopyValue value={value} /> : <span className="text-sm">{value}</span>) : <Skeleton className="h-5 w-20" />}</dd>
               </div>
             ))}

@@ -13,11 +13,11 @@ type Range = "7" | "30" | "90";
 function Delta({ current, previous }: { current: number; previous: number }) {
   const { t, number } = usePreferences();
   if (!previous && !current) return null;
-  if (!previous) return <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-[11px] font-medium text-success">{t("analytics.new")}</span>;
+  if (!previous) return <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-medium text-success">{t("analytics.new")}</span>;
   const change = Math.round(((current - previous) / previous) * 100);
   const up = change >= 0;
   return (
-    <span className={cx("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums", up ? "bg-success/10 text-success" : "bg-danger/10 text-danger")}>
+    <span className={cx("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums", up ? "bg-success/10 text-success" : "bg-danger/10 text-danger")}>
       {up ? <Icon.TrendUp size={12} /> : <Icon.TrendDown size={12} />}
       {number(Math.abs(change))}%
     </span>
@@ -40,7 +40,7 @@ function RevenueChart({ series }: { series: AnalyticsData["series"] }) {
     <div className="relative">
       <div className="flex gap-3">
         {/* Y axis */}
-        <div className="flex h-56 flex-col justify-between pb-6 text-end text-[10px] tabular-nums text-faint">
+        <div className="flex h-56 flex-col justify-between pb-6 text-end text-xs tabular-nums text-faint">
           {[...ticks].reverse().map((tick) => <span key={tick} className="-translate-y-1/2 leading-none">{number(tick)}</span>)}
         </div>
 
@@ -73,9 +73,9 @@ function RevenueChart({ series }: { series: AnalyticsData["series"] }) {
             </div>
 
             {/* X labels */}
-            <div className="absolute inset-x-0 bottom-0 flex h-5 items-end text-[10px] text-faint" dir="ltr">
+            <div className="absolute inset-x-0 bottom-0 flex h-5 items-end text-xs text-faint" dir="ltr">
               {series.map((d, i) => (
-                <span key={d.date} className="text-center" style={{ width: `${width}%` }}>
+                <span key={d.date} className="flex justify-center whitespace-nowrap" style={{ width: `${width}%` }}>
                   {(series.length - 1 - i) % labelEvery === 0 ? date(d.date + "T12:00:00", "short") : ""}
                 </span>
               ))}
@@ -84,13 +84,13 @@ function RevenueChart({ series }: { series: AnalyticsData["series"] }) {
 
           {active && hover !== null && (
             <div
-              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-gold/25 bg-surface/95 px-3 py-2 shadow-xl backdrop-blur"
+              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-accent/25 bg-surface/95 px-3 py-2"
               style={{ left: `${Math.min(Math.max((hover + 0.5) * width, 12), 88)}%` }}
               dir={language === "ar" ? "rtl" : "ltr"}
             >
-              <p className="text-[10px] text-faint">{date(active.date + "T12:00:00", "date")}</p>
+              <p className="text-xs text-faint">{date(active.date + "T12:00:00", "date")}</p>
               <p className="text-sm font-semibold tabular-nums">{money(active.revenue)}</p>
-              <p className="text-[10px] text-muted">{t("analytics.orders")}: {number(active.orders)}</p>
+              <p className="text-xs text-muted">{t("analytics.orders")}: {number(active.orders)}</p>
             </div>
           )}
         </div>
@@ -109,7 +109,7 @@ function RevenueChart({ series }: { series: AnalyticsData["series"] }) {
 }
 
 const statusBar: Record<Status, string> = {
-  pending: "bg-gold",
+  pending: "bg-accent",
   confirmed: "bg-info",
   completed: "bg-success",
   cancelled: "bg-faint",
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
                   <Panel key={kpi.label} className="p-5">
                     <p className="text-xs text-muted">{kpi.label}</p>
                     <p className="os-metric mt-4 text-3xl font-semibold">{kpi.value}</p>
-                    <div className="mt-2 flex h-5 items-center gap-2 text-[11px] text-faint">
+                    <div className="mt-2 flex h-5 items-center gap-2 text-xs text-faint">
                       {kpi.previous !== undefined && (
                         <>
                           <Delta current={kpi.current!} previous={kpi.previous} />
@@ -195,7 +195,7 @@ export default function AnalyticsPage() {
           </section>
 
           <Panel className="p-6">
-            <PanelHeader title={t("analytics.revenueChart")} action={<span className="text-[11px] text-faint">{t("analytics.revenueChartHint")}</span>} />
+            <PanelHeader title={t("analytics.revenueChart")} action={<span className="text-xs text-faint">{t("analytics.revenueChartHint")}</span>} />
             <div className="mt-6">
               {!data ? <Skeleton className="h-56" /> : hasRevenue ? <RevenueChart series={data.series} /> : <EmptyState icon={<Icon.Chart />} title={t("analytics.noData")} />}
             </div>
@@ -212,7 +212,7 @@ export default function AnalyticsPage() {
                     <ol className="mt-4 space-y-1">
                       {data.topCustomers.map((customer, index) => (
                         <li key={customer._id} className="flex items-center gap-3 rounded-lg py-2">
-                          <span className="w-4 text-center text-[11px] tabular-nums text-faint">{number(index + 1)}</span>
+                          <span className="w-4 text-center text-xs tabular-nums text-faint">{number(index + 1)}</span>
                           <Avatar name={customer.name} className="h-8 w-8" />
                           <span className="min-w-0 flex-1 truncate text-sm">{customer.name}</span>
                           <span className="text-sm font-semibold tabular-nums">{money(customer.totalSpent)}</span>

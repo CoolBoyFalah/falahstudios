@@ -8,7 +8,7 @@ export type Theme = "dark" | "light";
 /** [English, Arabic] pairs kept side by side so translations never drift apart. */
 const messages = {
   // Brand & shell
-  "brand.studio": ["Falah Studios", "استوديوهات فلاح"],
+  "brand.studio": ["Falah Studios", "فلاح ستوديوز"],
   "brand.os": ["Falah OS", "فلاح OS"],
   "brand.tagline": ["Your business, simplified.", "أعمالك، ببساطة."],
   "brand.version": ["Falah OS · v2.0", "فلاح OS · الإصدار 2.0"],
@@ -38,7 +38,7 @@ const messages = {
   "login.invalid": ["That access code isn't valid. Check it and try again.", "رمز الدخول غير صحيح. تحقّق منه وحاول مجددًا."],
   "login.expired": ["Your session ended. Please sign in again.", "انتهت جلستك. يرجى تسجيل الدخول مجددًا."],
   "login.noCode": ["Don't have an access code?", "ليس لديك رمز دخول؟"],
-  "login.contact": ["Contact Falah Studios", "تواصل مع استوديوهات فلاح"],
+  "login.contact": ["Contact Falah Studios", "تواصل مع فلاح ستوديوز"],
   "login.or": ["or", "أو"],
   "login.demo": ["Try the live demo", "جرّب النسخة التجريبية"],
   "login.demoHint": ["No code needed. Explore a sample bakery.", "بدون رمز. استكشف مخبزًا تجريبيًا."],
@@ -368,7 +368,7 @@ const messages = {
   "website.tabFaq": ["FAQ", "الأسئلة الشائعة"],
   "website.tabSeo": ["Search & social", "البحث والتواصل"],
   "website.announcement": ["Announcement banner", "شريط الإعلان"],
-  "website.announcementHint": ["A short message across the top of your site — holidays, offers, closures.", "رسالة قصيرة أعلى موقعك — عطلات أو عروض أو إغلاق."],
+  "website.announcementHint": ["A short message across the top of your site: holidays, offers, closures.", "رسالة قصيرة أعلى موقعك: عطلات أو عروض أو إغلاق."],
   "website.announcementOn": ["Show announcement", "إظهار الإعلان"],
   "website.announcementPlaceholder": ["e.g. Closed for Eid, back on Monday", "مثال: مغلق بمناسبة العيد، نعود يوم الاثنين"],
   "website.weeklyHours": ["Weekly opening hours", "ساعات العمل الأسبوعية"],
@@ -381,7 +381,7 @@ const messages = {
   "website.hoursNote": ["Extra note on hours", "ملاحظة إضافية عن الساعات"],
   "website.hoursNotePlaceholder": ["e.g. Ramadan hours may vary", "مثال: قد تختلف الساعات في رمضان"],
   "website.faqs": ["Frequently asked questions", "الأسئلة الشائعة"],
-  "website.faqsHint": ["Answer what customers ask most — delivery, payment, bookings.", "أجب عمّا يسأله العملاء كثيرًا — التوصيل والدفع والحجز."],
+  "website.faqsHint": ["Answer what customers ask most: delivery, payment, bookings.", "أجب عمّا يسأله العملاء كثيرًا: التوصيل والدفع والحجز."],
   "website.question": ["Question", "السؤال"],
   "website.answer": ["Answer", "الإجابة"],
   "website.addFaq": ["Add question", "إضافة سؤال"],
@@ -467,7 +467,7 @@ function applyToDocument(language: Language, theme: Theme) {
 
 /**
  * Runs before hydration (inlined in <head>) so the first paint already has the
- * right theme and direction — no flash of the wrong one.
+ * right theme and direction, with no flash of the wrong one.
  */
 export const preferencesBootScript = `(function(){try{var l=localStorage.getItem("falah_os_language")==="ar"?"ar":"en";var t=localStorage.getItem("falah_os_theme")==="light"?"light":"dark";var r=document.documentElement;r.lang=l;r.dir=l==="ar"?"rtl":"ltr";r.dataset.theme=t;}catch(e){}})();`;
 

@@ -105,7 +105,7 @@ function NewOrderSheet({ open, onClose, onCreated }: { open: boolean; onClose: (
       footer={
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] text-faint">
+            <p className="text-xs text-faint">
               {t("common.total")}
               {taxRate > 0 && (settings?.pricesIncludeTax
                 ? <> · {t("tax.included", { rate: taxRate })}</>
@@ -248,7 +248,7 @@ export default function OrdersPage() {
           </div>
         ) : (
           <>
-            <div className="hidden grid-cols-[1.4fr_1.6fr_1fr_0.9fr_auto] gap-4 border-b border-line/70 px-6 py-3 text-[11px] font-medium text-faint md:grid">
+            <div className="hidden grid-cols-[1.4fr_1.6fr_1fr_0.9fr_auto] gap-4 border-b border-line/70 px-6 py-3 text-xs font-medium text-faint md:grid">
               <span>{t("orders.customer")}</span>
               <span>{t("orders.items")}</span>
               <span>{t("common.date")}</span>
@@ -284,7 +284,7 @@ export default function OrdersPage() {
                         <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
                           <table className="w-full text-sm">
                             <thead>
-                              <tr className="text-start text-[11px] text-faint">
+                              <tr className="text-start text-xs text-faint">
                                 <th className="pb-2 text-start font-medium">{t("orders.item")}</th>
                                 <th className="pb-2 text-end font-medium">{t("orders.qty")}</th>
                                 <th className="pb-2 text-end font-medium">{t("orders.price")}</th>

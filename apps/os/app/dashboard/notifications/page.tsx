@@ -73,20 +73,20 @@ export default function NotificationsPage() {
               const href = typeHref[notice.type];
               const content = (
                 <>
-                  <span className={cx("mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border", notice.readAt ? "border-line bg-fg/5 text-faint" : "border-gold/25 bg-gold/10 text-gold-text")}>
+                  <span className={cx("mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border", notice.readAt ? "border-line bg-fg/5 text-faint" : "border-accent bg-accent text-ink")}>
                     <TypeIcon size={16} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-3">
                       <span className={cx("text-sm", notice.readAt ? "text-muted" : "font-semibold")}>{tx(`notice.${notice.title}`, notice.title)}</span>
-                      <span className="shrink-0 text-[11px] text-faint" title={date(notice.createdAt)}>{relative(notice.createdAt)}</span>
+                      <span className="shrink-0 text-xs text-faint" title={date(notice.createdAt)}>{relative(notice.createdAt)}</span>
                     </span>
                     <span className={cx("mt-1 block text-sm", notice.readAt ? "text-faint" : "text-muted")}>{message(notice)}</span>
                   </span>
-                  {!notice.readAt && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_10px_rgba(245,185,66,0.9)]" aria-hidden />}
+                  {!notice.readAt && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />}
                 </>
               );
-              const className = "flex w-full items-start gap-4 px-5 py-4 text-start transition hover:bg-gold/[0.04] sm:px-6";
+              const className = "flex w-full items-start gap-4 px-5 py-4 text-start transition hover:bg-accent/[0.04] sm:px-6";
               return (
                 <li key={notice._id}>
                   {href ? (

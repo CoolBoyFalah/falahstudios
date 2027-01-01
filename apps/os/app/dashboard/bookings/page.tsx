@@ -172,8 +172,8 @@ export default function BookingsPage() {
         <div className={cx("space-y-6", loading && "opacity-60")}>
           {groups.map(([key, bookings]) => (
             <section key={key}>
-              <h2 className={cx("mb-3 flex items-center gap-2 text-xs font-semibold", key === todayKey ? "text-gold-text" : "text-muted")}>
-                {key === todayKey && <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(245,185,66,0.9)]" />}
+              <h2 className={cx("mb-3 flex items-center gap-2 text-xs font-semibold", key === todayKey ? "text-accent-text" : "text-muted")}>
+                {key === todayKey && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
                 {heading(key, bookings[0].scheduledFor)}
                 <span className="font-normal text-faint">· {bookings.length}</span>
               </h2>
@@ -182,9 +182,9 @@ export default function BookingsPage() {
                   <div key={booking._id} className="group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 px-5 py-4 sm:grid-cols-[auto_1fr_auto_auto]">
                     <div className="w-16 text-center">
                       <p className="text-sm font-semibold tabular-nums">{date(booking.scheduledFor, "time")}</p>
-                      <p className="text-[10px] text-faint">{t("common.minutes", { n: booking.durationMinutes || 60 })}</p>
+                      <p className="text-xs text-faint">{t("common.minutes", { n: booking.durationMinutes || 60 })}</p>
                     </div>
-                    <div className="min-w-0 border-s border-gold/20 ps-4">
+                    <div className="min-w-0 border-s border-accent/20 ps-4">
                       <p className={cx("truncate text-sm font-medium", booking.status === "cancelled" && "text-faint line-through")}>{booking.service}</p>
                       <p className="mt-0.5 truncate text-xs text-muted">{booking.customerName}{booking.notes ? ` · ${booking.notes}` : ""}</p>
                     </div>

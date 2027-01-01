@@ -9,7 +9,7 @@ import type { Insight, InsightData } from "../../../lib/types";
 
 const toneStyle: Record<Insight["tone"], { ring: string; icon: React.ReactNode }> = {
   positive: { ring: "border-success/25 bg-success/10 text-success", icon: <Icon.TrendUp size={16} /> },
-  neutral: { ring: "border-gold/25 bg-gold/10 text-gold-text", icon: <Icon.Spark size={16} /> },
+  neutral: { ring: "border-accent/25 bg-accent/10 text-accent-text", icon: <Icon.Spark size={16} /> },
   attention: { ring: "border-danger/25 bg-danger/10 text-danger", icon: <Icon.Alert size={16} /> },
 };
 
@@ -60,17 +60,15 @@ export default function AiPage() {
         actions={<Button variant="quiet" onClick={generate} loading={loading}><Icon.Refresh size={15} />{t("ai.refresh")}</Button>}
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-gold/25 bg-gradient-to-br from-[#352308] via-[#171006] to-[#0b0a08] p-6 text-[#f2ede6] shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:p-8">
-        <div className="absolute -end-10 -top-10 h-48 w-48 rounded-full bg-amber-400/20 blur-3xl" />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="bg-accent p-6 text-ink sm:p-8">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400 text-black"><Icon.Spark /></div>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{t("ai.question")}</h2>
-            <p className="mt-2 text-xs text-amber-100/50">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{t("ai.question")}</h2>
+            <p className="mt-2 text-sm font-medium">
               {loading ? t("ai.reviewing") : data ? t("ai.generated", { time: relative(data.generatedAt) }) : " "}
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-[repeat(4,auto)]">
             {[
               [t("ai.summaryRevenue"), summary ? money(summary.revenue) : null],
               [t("ai.summaryOrders"), summary ? number(summary.orders) : null],
@@ -78,8 +76,8 @@ export default function AiPage() {
               [t("ai.summaryBookings"), summary ? number(summary.bookings) : null],
             ].map(([label, value]) => (
               <div key={label}>
-                <dt className="text-[11px] text-amber-100/50">{label}</dt>
-                <dd className="os-metric mt-1 text-xl font-semibold">{value ?? <span className="inline-block h-6 w-14 animate-pulse rounded bg-white/10" />}</dd>
+                <dt className="text-sm font-medium">{label}</dt>
+                <dd className="os-metric mt-1 text-2xl font-bold">{value ?? <span className="inline-block h-6 w-14 animate-pulse rounded bg-ink/20" />}</dd>
               </div>
             ))}
           </dl>

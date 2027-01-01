@@ -43,5 +43,5 @@ npm run client:create -- --rotate <CLIENT CODE>   # issue a new code
 
 Colours are CSS variables in `app/globals.css` (RGB channels, so Tailwind
 opacity modifiers work) and are exposed to Tailwind as `bg`, `surface`, `line`,
-`fg`, `muted`, `faint`, `gold`, `chart`, etc. Add new copy to `lib/i18n.tsx` as
+`fg`, `muted`, `faint`, `accent`, `chart`, etc. Add new copy to `lib/i18n.tsx` as
 an `[English, Arabic]` pair.

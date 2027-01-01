@@ -15,6 +15,10 @@ const nextConfig = {
       ...(apiOrigin ? [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }] : []),
     ];
   },
+  async redirects() {
+    // The launch countdown is over, so its pages lead to sign-in.
+    return [{ source: "/launch/:path*", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {

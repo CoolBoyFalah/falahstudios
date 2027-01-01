@@ -9,6 +9,8 @@ const config: Config = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    /* The brand is square: every rounded-* utility resolves to a straight corner. */
+    borderRadius: { none: "0", sm: "0", DEFAULT: "0", md: "0", lg: "0", xl: "0", "2xl": "0", "3xl": "0", full: "0" },
     extend: {
       colors: {
         bg: token("bg"),
@@ -18,20 +20,18 @@ const config: Config = {
         fg: token("text"),
         muted: token("muted"),
         faint: token("faint"),
-        gold: {
-          DEFAULT: token("amber"),
-          light: token("amber-light"),
-          deep: token("amber-deep"),
-          text: token("amber-text"),
-        },
+        accent: { DEFAULT: token("accent"), text: token("accent-text") },
+        /* Fixed in both themes: what sits on top of saffron. */
+        ink: "#211611",
+        bone: "#EFE7DA",
         danger: token("danger"),
         success: token("success"),
         info: token("info"),
         chart: token("chart"),
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", "Tahoma", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-space)", "var(--font-plex)", "Geeza Pro", "Segoe UI", "Tahoma", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "var(--font-plex)", "ui-monospace", "monospace"],
       },
       keyframes: {
         "fade-up": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } },

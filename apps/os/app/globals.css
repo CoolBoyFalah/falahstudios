@@ -2,41 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colour tokens are RGB channels so Tailwind opacity modifiers work (bg-gold/10). */
+/* Colour tokens are RGB channels so Tailwind opacity modifiers work (bg-accent/10).
+   Dark is the brand: Date, Panel, Bone and Saffron. Light is the same palette turned over. */
 :root,
 html[data-theme="dark"] {
-  --os-bg: 8 8 8;
-  --os-surface: 15 15 15;
-  --os-raised: 21 19 16;
-  --os-border: 39 35 29;
-  --os-text: 242 237 230;
-  --os-muted: 164 157 146;
-  --os-faint: 110 103 93;
-  --os-amber: 232 160 32;
-  --os-amber-light: 245 185 66;
-  --os-amber-deep: 184 122 16;
-  --os-amber-text: 245 185 66;
-  --os-danger: 248 113 113;
-  --os-success: 110 231 160;
-  --os-info: 125 211 252;
-  --os-chart: 232 160 32;
+  --os-bg: 33 22 17;
+  --os-surface: 44 31 24;
+  --os-raised: 52 38 31;
+  --os-border: 74 56 46;
+  --os-grid: 52 38 31;
+  --os-text: 239 231 218;
+  --os-muted: 205 193 178;
+  --os-faint: 172 157 143;
+  --os-accent: 232 84 30;
+  --os-accent-text: 239 231 218;
+  --os-danger: 255 150 128;
+  --os-success: 164 206 142;
+  --os-info: 163 196 214;
+  --os-chart: 232 84 30;
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --os-bg: 246 241 232;
-  --os-surface: 255 250 242;
-  --os-raised: 255 253 249;
-  --os-border: 222 210 192;
-  --os-text: 33 29 23;
-  --os-muted: 113 104 93;
-  --os-faint: 150 141 128;
-  --os-amber-text: 158 101 6;
-  --os-danger: 190 40 40;
-  --os-success: 22 128 72;
-  --os-info: 3 105 161;
-  /* #b87a10: 3:1+ against the cream surface; plain gold is only 2.1:1. */
-  --os-chart: 184 122 16;
+  --os-bg: 239 231 218;
+  --os-surface: 249 244 236;
+  --os-raised: 255 251 245;
+  --os-border: 205 190 170;
+  --os-grid: 227 216 200;
+  --os-text: 33 22 17;
+  --os-muted: 84 67 56;
+  --os-faint: 107 90 78;
+  --os-accent-text: 33 22 17;
+  --os-danger: 168 36 20;
+  --os-success: 52 104 38;
+  --os-info: 30 92 122;
   color-scheme: light;
 }
 
@@ -44,108 +43,119 @@ body {
   color: rgb(var(--os-text));
   background-color: rgb(var(--os-bg));
   min-height: 100vh;
-  background-image:
-    radial-gradient(circle at 82% -10%, rgba(232, 160, 32, 0.13), transparent 32rem),
-    radial-gradient(circle at -10% 75%, rgba(184, 122, 16, 0.08), transparent 30rem);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgb(var(--os-amber));
-  color: #080808;
+  background: rgb(var(--os-accent));
+  color: #211611;
 }
 
 :focus-visible {
-  outline: 2px solid rgb(var(--os-amber) / 0.7);
-  outline-offset: 2px;
+  outline: 2px solid rgb(var(--os-text));
+  outline-offset: 3px;
+}
+/* Fields already show a saffron ring. */
+.os-field:focus-visible {
+  outline: none;
 }
 
 @layer components {
   .os-shell {
     background-image:
-      linear-gradient(90deg, rgba(232, 160, 32, 0.035) 1px, transparent 1px),
-      linear-gradient(rgba(232, 160, 32, 0.025) 1px, transparent 1px);
-    background-size: 56px 56px;
+      linear-gradient(90deg, rgb(var(--os-grid) / 0.75) 1px, transparent 1px),
+      linear-gradient(rgb(var(--os-grid) / 0.75) 1px, transparent 1px);
+    background-size: 54px 54px;
   }
 
   .os-panel {
-    border: 1px solid rgba(232, 160, 32, 0.16);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 70px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgb(var(--os-border));
+    background: rgb(var(--os-surface));
   }
 
   .os-panel-hover {
-    transition: border-color 0.2s, transform 0.3s;
+    transition: border-color 0.2s;
   }
   .os-panel-hover:hover {
-    border-color: rgba(232, 160, 32, 0.32);
+    border-color: rgb(var(--os-accent));
   }
 
   .os-kicker {
-    color: rgb(var(--os-amber-text));
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    font-size: 10px;
-    font-weight: 600;
+    @apply font-mono;
+    color: rgb(var(--os-faint));
+    font-size: 12px;
+    font-weight: 400;
   }
 
-  .os-amber-button {
-    background: linear-gradient(135deg, #f5b942, #d88912);
-    color: #1a1207;
-    box-shadow: 0 12px 28px rgba(232, 160, 32, 0.22);
-    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  .os-button {
+    background: rgb(var(--os-accent));
+    color: #211611;
+    font-weight: 700;
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s;
   }
-  .os-amber-button:not(:disabled):hover {
-    transform: translateY(-1px);
-    box-shadow: 0 16px 36px rgba(232, 160, 32, 0.34);
+  .os-button:not(:disabled):hover {
+    background: rgb(var(--os-text));
+    color: rgb(var(--os-bg));
   }
 
   .os-quiet-button {
-    border: 1px solid rgba(232, 160, 32, 0.23);
-    background: rgba(232, 160, 32, 0.06);
-    color: rgb(var(--os-amber-text));
-    transition: background-color 0.15s, border-color 0.15s;
+    border: 2px solid rgb(var(--os-border));
+    color: rgb(var(--os-text));
+    transition: border-color 0.15s;
   }
   .os-quiet-button:not(:disabled):hover {
-    background: rgba(232, 160, 32, 0.12);
-    border-color: rgba(232, 160, 32, 0.4);
+    border-color: rgb(var(--os-text));
   }
 
   .os-metric {
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
   }
 
   .os-field {
-    @apply h-11 w-full rounded-xl border border-line bg-bg/70 px-3.5 text-sm text-fg outline-none transition placeholder:text-faint focus:border-gold/70 focus:ring-2 focus:ring-gold/15 disabled:opacity-60;
+    @apply h-11 w-full border border-line bg-bg px-3.5 text-sm text-fg outline-none transition placeholder:text-faint hover:border-faint focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-60;
   }
 
-  .os-gold-text {
-    @apply bg-gradient-to-r from-amber-300 via-amber-500 to-amber-600 bg-clip-text text-transparent;
+  /* The highlighter from the headlines. */
+  .os-mark {
+    display: inline-block;
+    background: rgb(var(--os-accent));
+    color: #211611;
+    padding: 0 0.16em 0.04em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
+
+  /* The selection box: a saffron outline with four handles. */
+  .os-select {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgb(var(--os-accent));
+    pointer-events: none;
+  }
+  .os-select i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 2px solid rgb(var(--os-accent));
+    background: rgb(var(--os-bg));
+  }
+  .os-select i:nth-child(1) { top: -5px; left: -5px; }
+  .os-select i:nth-child(2) { top: -5px; right: -5px; }
+  .os-select i:nth-child(3) { bottom: -5px; left: -5px; }
+  .os-select i:nth-child(4) { bottom: -5px; right: -5px; }
 }
 
-html[data-theme="light"] .os-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 237, 0.8));
-  box-shadow: 0 20px 60px rgba(66, 43, 10, 0.08);
-  border-color: rgba(184, 122, 16, 0.2);
+/* Arabic script doesn't use letter-spacing, capitals or the mono font. */
+html[lang="ar"] body {
+  font-family: var(--font-plex), var(--font-space), "Geeza Pro", Tahoma, sans-serif;
 }
-html[data-theme="light"] .os-shell {
-  background-image:
-    linear-gradient(90deg, rgba(184, 122, 16, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(184, 122, 16, 0.05) 1px, transparent 1px);
+html[lang="ar"] .os-kicker {
+  font-family: inherit;
 }
-html[data-theme="light"] .os-gold-text {
-  @apply from-amber-600 via-amber-600 to-amber-700;
-}
-
-/* Arabic script doesn't use letter-spacing or capitals. */
-html[lang="ar"] .os-kicker,
-html[lang="ar"] .tracking-wide-label {
+html[lang="ar"] [class*="tracking-"]:not([dir="ltr"]),
+html[lang="ar"] .os-metric {
   letter-spacing: 0;
-  text-transform: none;
-  font-size: 11px;
 }
 
 /* Directional icons (arrows, chevrons) flip in RTL. */
@@ -158,14 +168,13 @@ html[dir="rtl"] .rtl-flip {
   position: relative;
   overflow: hidden;
   background: rgb(var(--os-text) / 0.06);
-  border-radius: 0.5rem;
 }
 .skeleton::after {
   content: "";
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(var(--os-text) / 0.06), transparent);
+  background: rgb(var(--os-text) / 0.05);
   animation: shimmer 1.4s infinite;
 }
 @keyframes shimmer {

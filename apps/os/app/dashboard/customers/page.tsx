@@ -95,7 +95,7 @@ function CustomerSheet({ customerId, onClose, onChanged }: { customerId: string 
               [t("customers.since"), date(c.createdAt, "short")],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-line/70 bg-bg/40 p-3">
-                <p className="text-[10px] text-faint">{label}</p>
+                <p className="text-xs text-faint">{label}</p>
                 <p className="mt-1 truncate text-sm font-semibold tabular-nums">{value}</p>
               </div>
             ))}
@@ -231,11 +231,11 @@ export default function CustomersPage() {
                     <p className="truncate text-sm font-semibold">{customer.name}</p>
                     <p className="mt-0.5 truncate text-xs text-faint" dir="auto">{customer.email || customer.phone || t("customers.noContact")}</p>
                   </div>
-                  <Icon.Chevron size={16} className="text-faint transition group-hover:text-gold-text" />
+                  <Icon.Chevron size={16} className="text-faint transition group-hover:text-accent-text" />
                 </div>
                 <div className="mt-5 flex items-end justify-between border-t border-line/60 pt-4">
                   <div>
-                    <p className="text-[10px] text-faint">{t("customers.spent")}</p>
+                    <p className="text-xs text-faint">{t("customers.spent")}</p>
                     <p className="mt-0.5 text-base font-semibold tabular-nums">{money(customer.totalSpent)}</p>
                   </div>
                   <div className="text-end text-xs text-muted">
