@@ -4,12 +4,14 @@
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "labs.html", "use": "@vercel/static" },
     { "src": "fonts/**", "use": "@vercel/static" },
-    { "src": "assets/**", "use": "@vercel/static" }
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "sweetory/**", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/(fonts|assets)/(.*)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
     { "handle": "filesystem" },
     { "src": "/labs/?", "dest": "/labs.html" },
+    { "src": "/sweetory/?", "dest": "/sweetory/index.html" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
