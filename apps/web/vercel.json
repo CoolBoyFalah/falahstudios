@@ -17,13 +17,16 @@
     {"src": "fonts/**", "use": "@vercel/static"},
     {"src": "assets/**", "use": "@vercel/static"},
     {"src": "sweetory/**", "use": "@vercel/static"},
-    {"src": "triples/**", "use": "@vercel/static"}
+    {"src": "triples/**", "use": "@vercel/static"},
+    {"src": "triples-pay/index.js", "use": "@vercel/node"}
   ],
   "routes": [
     {"src": "/(.*)", "headers": {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN"}, "continue": true},
     {"src": "/(fonts|assets)/(.*)", "headers": {"Cache-Control": "public, max-age=31536000, immutable"}, "continue": true},
+    {"src": "/triples/(img|fonts)/(.*)", "headers": {"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"}, "continue": true},
     {"handle": "filesystem"},
     {"src": "/", "dest": "/index.html"},
+    {"src": "/triples/pay", "dest": "/triples-pay/index.js"},
     {"src": "/labs/?", "dest": "/labs.html"},
     {"src": "/(ar|sweetory|triples|privacy|terms|refunds|cookies)/?", "dest": "/$1/index.html"},
     {"src": "/ar/(privacy|terms|refunds|cookies)/?", "dest": "/ar/$1/index.html"},
