@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nafha: a perfume blending atelier (a Falah Studios concept)</title>
+<meta name="description" content="A concept website by Falah Studios for an imaginary perfume blending atelier in Abu Dhabi.">
+<style>
+@font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Sans"; src: url("fonts/InstrumentSans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Ruqaa"; src: url("fonts/ArefRuqaa.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ruqaa"; src: url("fonts/ArefRuqaa-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/PlexArabic-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/PlexArabic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --paper: #F4EEE3; --ink: #211711; --soft: #6E6157; --line: #D9CFC0; --serif: "Serif", "Ruqaa", serif; --sans: "Sans", "Plex Arabic", system-ui, sans-serif; --field: #F5B3C4; }
+[dir="rtl"] { --serif: "Ruqaa", "Serif", serif; --sans: "Plex Arabic", "Sans", sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 48px; }
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .22; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.ribbon { background: var(--ink); color: var(--paper); font-size: 14px; text-align: center; padding: 8px 16px; }
+.ribbon a { color: #F5B3C4; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1.5px solid var(--ink); }
+.mark { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+.mark b { font-family: "Serif"; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.01em; }
+.mark span { font-family: "Ruqaa"; font-size: 30px; line-height: 1; }
+nav .links { display: flex; align-items: center; gap: 30px; font-size: 16px; }
+nav .links a { text-decoration: none; } nav .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: transform .15s; }
+.pill:hover { transform: translateY(-2px); } .pill.down { transform: scale(.96); }
+.pill.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#lang { font-family: "Ruqaa"; font-size: 22px; } [dir="rtl"] #lang { font-family: "Serif"; font-size: 22px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; padding: 56px 0 70px; align-items: end; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(4rem, 9.4vw, 9.6rem); line-height: .9; letter-spacing: -.025em; }
+[dir="rtl"] h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(3.4rem, 7.6vw, 7.6rem); }
+h1 em { font-style: italic; }
+.hero .lede { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; margin-top: 44px; border-top: 1.5px solid var(--ink); padding-top: 20px; }
+.hero .lede p { font-size: 19px; max-width: 27em; }
+.still { position: relative; aspect-ratio: 1 / 1.02; }
+.still .it { position: absolute; width: 30%; text-align: center; }
+.still .it svg { width: 100%; height: auto; overflow: visible; display: block; }
+.still .it i { font-family: "Serif"; font-style: italic; font-size: 20px; display: block; margin-top: -4px; }
+[dir="rtl"] .still .it i { font-family: "Ruqaa"; font-style: normal; }
+
+/* blend */
+.blend { background: color-mix(in srgb, var(--field) 52%, #F4EEE3); transition: background .6s ease; border-block: 1.5px solid var(--ink); }
+.blend .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding-block: 90px; align-items: center; }
+.kicker { font-family: var(--serif); font-style: italic; font-size: 28px; }
+[dir="rtl"] .kicker { font-style: normal; }
+.blend h2, .sec h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: .95; letter-spacing: -.02em; margin: 6px 0 34px; }
+[dir="rtl"] .blend h2, [dir="rtl"] .sec h2 { line-height: 1.3; letter-spacing: 0; }
+.tier { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; padding: 16px 0; border-top: 1.5px solid var(--ink); }
+.tier:last-of-type { border-bottom: 1.5px solid var(--ink); }
+.tier > span { font-family: var(--serif); font-size: 26px; line-height: 1; } .tier > span small { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink); opacity: .7; margin-top: 4px; }
+.opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.opt { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(244,238,227,.7); box-shadow: inset 0 0 0 1.5px rgba(33,23,17,.35); font-size: 16px; font-weight: 500; transition: background .2s, box-shadow .2s; }
+.opt .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.opt .dot svg { width: 30px; height: 30px; overflow: visible; }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.opt[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--paper); }
+.buy { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.buy .price { font-family: var(--serif); font-size: 38px; line-height: 1; margin-inline-end: 10px; }
+.buy .price small { display: block; font-family: var(--sans); font-size: 13px; opacity: .75; }
+#msg { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 24px; min-height: 1.3em; }
+[dir="rtl"] #msg { font-style: normal; }
+.bottle { position: relative; display: grid; place-items: center; }
+.bottle svg { width: min(100%, 470px); height: auto; overflow: visible; }
+
+/* notes index */
+.sec { padding: 110px 0 40px; }
+.sec .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+.sec .head p { font-size: 19px; max-width: 28em; }
+.bands { border-top: 1.5px solid var(--ink); }
+.band { display: grid; grid-template-columns: 140px 1.2fr 1fr 220px; align-items: center; gap: 24px; padding: 18px 48px; border-bottom: 1.5px solid var(--ink); min-height: 150px; transition: min-height .35s, padding .35s; }
+.band:hover { min-height: 210px; }
+.band .ic svg { width: 112px; height: 112px; overflow: visible; }
+.band h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .95; letter-spacing: -.02em; }
+[dir="rtl"] .band h3 { line-height: 1.3; letter-spacing: 0; }
+.band p { font-size: 17px; max-width: 26em; }
+.band .other { font-family: "Ruqaa"; font-size: 40px; text-align: end; line-height: 1.2; }
+[dir="rtl"] .band .other { font-family: "Serif"; font-style: italic; font-size: 34px; }
+.band.dark { color: var(--paper); } .band .tierTag { font-size: 13px; opacity: .7; display: block; margin-top: 8px; font-family: var(--sans); letter-spacing: 0; }
+
+/* atelier */
+.atelier { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 110px 0; }
+.steps { list-style: none; display: grid; gap: 0; }
+.steps li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 22px 0; border-top: 1.5px solid var(--ink); }
+.steps li:last-child { border-bottom: 1.5px solid var(--ink); }
+.steps li b { font-family: "Serif"; font-style: italic; font-weight: 400; font-size: 58px; line-height: .9; }
+.steps li h4 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05; margin-bottom: 4px; }
+.book { background: #211711; color: var(--paper); border-radius: 28px; padding: 36px; align-self: start; }
+.book h3 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.book p { opacity: .8; }
+.slots { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0; }
+.slot { padding: 12px 18px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(244,238,227,.4); font-weight: 600; font-size: 15px; text-align: start; line-height: 1.25; }
+.slot small { display: block; opacity: .7; font-weight: 500; }
+.slot[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: none; }
+.slot:disabled { opacity: .35; text-decoration: line-through; cursor: default; }
+.book .pill { background: #F5B3C4; color: var(--ink); }
+#bmsg { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 22px; min-height: 1.3em; }
+
+footer { border-top: 1.5px solid var(--ink); padding: 40px 0 36px; }
+footer .big { font-family: "Serif"; font-size: clamp(5rem, 21vw, 20rem); line-height: .8; letter-spacing: -.04em; display: flex; justify-content: space-between; align-items: baseline; }
+footer .big span { font-family: "Ruqaa"; font-size: .42em; letter-spacing: 0; }
+footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 30px; font-size: 14px; color: var(--soft); }
+
+@media (max-width: 980px) {
+  .wrap { padding: 0 20px; } nav .links a:not(.pill) { display: none; } nav .links .pill { padding: 10px 16px; font-size: 14px; }
+  .hero, .blend .wrap, .sec .head, .atelier { grid-template-columns: 1fr; } .hero { padding-top: 30px; } .hero .lede { grid-template-columns: 1fr; }
+  .band { grid-template-columns: 70px 1fr; padding: 18px 20px; } .band .ic svg { width: 64px; height: 64px; } .band p, .band .other { grid-column: 2; text-align: start; }
+  .tier { grid-template-columns: 1fr; } .mark b { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .wv { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="ribbon"><span data-t="ribbon">A concept website by Falah Studios. Nafha is an imaginary atelier.</span> <a href="https://falahstudios.com/#work" data-t="ribbonLink">See our work</a></div>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="#top"><b>Nafha</b><span>نفحة</span></a>
+    <div class="links"><a href="#blend" data-t="nBlend">Blend</a><a href="#notes" data-t="nNotes">The notes</a><a href="#atelier" data-t="nAtelier">The atelier</a><button id="lang" type="button">عربي</button><a class="pill" href="#atelier" data-t="nBook">Book a blending hour</a></div>
+  </nav>
+  <section class="hero" id="top">
+    <div>
+      <h1 data-t="h1">A perfume that smells <em>like your city.</em></h1>
+      <div class="lede"><p data-t="lede">Nafha is a small blending atelier on Saadiyat. Sit at the bar, smell forty raw materials, and leave with a bottle nobody else in the world owns.</p><a class="pill" href="#blend" data-t="ctaBlend">Start a blend</a></div>
+    </div>
+    <div class="still" id="still"></div>
+  </section>
+</div>
+
+<section class="blend" id="blend">
+  <div class="wrap">
+    <div>
+      <div class="kicker" data-t="kick">Try it here first.</div>
+      <h2 data-t="blendH">Three notes make a perfume.</h2>
+      <div id="tiers"></div>
+      <div class="buy"><div class="price"><small data-t="size">50 ml, made for you</small><span data-t="priceV">AED 420</span></div><button class="pill" id="bookThis" type="button" data-t="bookThis">Book this blend</button><button class="pill line" id="sample" type="button" data-t="sample">Send a 5 ml sample, AED 45</button></div>
+      <div id="msg" aria-live="polite"></div>
+    </div>
+    <div class="bottle"><svg id="bottle" viewBox="0 0 460 620" role="img" aria-label="Your blend in a bottle"></svg></div>
+  </div>
+</section>
+
+<section class="sec" id="notes">
+  <div class="wrap head"><h2 data-t="notesH">Nine notes on the bar tonight.</h2><p data-t="notesP">We keep forty raw materials. These are the nine people reach for first, from the fresh ones that leave in an hour to the ones still on your scarf tomorrow.</p></div>
+  <div class="bands" id="bands"></div>
+</section>
+
+<div class="wrap">
+  <section class="atelier" id="atelier">
+    <div>
+      <div class="kicker" data-t="aKick">The blending hour</div>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(3rem,5.6vw,5.4rem);line-height:.95;letter-spacing:-.02em;margin:6px 0 34px" data-t="aH">Come in. Sit down. Smell forty things.</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="book">
+      <h3 data-t="bH">Book a seat at the bar</h3>
+      <p data-t="bP">One hour, one perfumer, and a 50 ml bottle to take home. AED 420.</p>
+      <div class="slots" id="slots"></div>
+      <button class="pill" id="confirm" type="button" data-t="confirm">Hold this seat</button>
+      <div id="bmsg" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Nafha<span>نفحة</span></div>
+    <div class="legal"><span data-t="legal">Nafha is a concept by Falah Studios. The atelier, perfumers and prices are made up.</span><a href="https://falahstudios.com" data-t="made">Made by Falah Studios</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg", $ = (s) => document.querySelector(s);
+const el = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const NOTES = {
+  bergamot: { c: "#E3E86A", tier: 0 }, salt: { c: "#BEE3DB", tier: 0 }, cardamom: { c: "#A9C98B", tier: 0 },
+  rose: { c: "#F5B3C4", tier: 1 }, jasmine: { c: "#FFEFC0", tier: 1 }, saffron: { c: "#F2A23A", tier: 1 },
+  oud: { c: "#5B3524", tier: 2, dark: 1 }, amber: { c: "#E0833A", tier: 2 }, musk: { c: "#DCD4F0", tier: 2 } };
+const ORDER = ["bergamot", "salt", "cardamom", "rose", "jasmine", "saffron", "oud", "amber", "musk"];
+const T = {
+  en: { ribbon: "A concept website by Falah Studios. Nafha is an imaginary atelier.", ribbonLink: "See our work", nBlend: "Blend", nNotes: "The notes", nAtelier: "The atelier", nBook: "Book a blending hour", lang: "عربي",
+    h1: "A perfume that smells <em>like your city.</em>", lede: "Nafha is a small blending atelier on Saadiyat. Sit at the bar, smell forty raw materials, and leave with a bottle nobody else in the world owns.", ctaBlend: "Start a blend",
+    kick: "Try it here first.", blendH: "Three notes make a perfume.", size: "50 ml, made for you", priceV: "AED 420", bookThis: "Book this blend", sample: "Send a 5 ml sample, AED 45",
+    tiers: [["Top", "the first hour"], ["Heart", "the afternoon"], ["Base", "tomorrow morning"]],
+    n: { bergamot: "Bergamot", salt: "Sea salt", cardamom: "Cardamom", rose: "Taif rose", jasmine: "Jasmine", saffron: "Saffron", oud: "Oud", amber: "Amber", musk: "White musk" },
+    other: { bergamot: "برغموت", salt: "ملح البحر", cardamom: "هيل", rose: "ورد طائفي", jasmine: "ياسمين", saffron: "زعفران", oud: "عود", amber: "عنبر", musk: "مسك أبيض" },
+    d: { bergamot: "Bright, bitter, green. The first thing you smell and the first thing to leave.", salt: "The air on the Corniche in November. Clean and a little mineral.", cardamom: "Your grandmother's coffee pot. Warm, green and familiar.",
+      rose: "Pressed in Taif in April. Honeyed and a little spicy, nothing like soap.", jasmine: "Night-blooming and heady. Better in a small amount.", saffron: "Leathery, golden, almost metallic. Our most expensive shelf.",
+      oud: "Aged agarwood. Smoky and deep, and it stays on a scarf for days.", amber: "Warm resin and vanilla. Smells like skin in the sun.", musk: "Soft and clean, like freshly washed cotton. It makes everything last." },
+    tierName: ["top note", "heart note", "base note"],
+    name: { bergamot: "Morning", salt: "Corniche", cardamom: "Majlis", rose: "Taif rose", jasmine: "Jasmine", saffron: "Saffron", oud: "after dark", amber: "in the sun", musk: "on clean sheets" },
+    blendName: (t, h, b) => `${h} ${b}`, sub: (t) => `with a ${t} opening`, no: "No.",
+    booked: (n) => `Saved. "${n}" will be waiting on the bar when you arrive.`, sampled: "A 5 ml sample is on its way. It comes with a card of the formula.",
+    notesH: "Nine notes on the bar tonight.", notesP: "We keep forty raw materials. These are the nine people reach for first, from the fresh ones that leave in an hour to the ones still on your scarf tomorrow.",
+    aKick: "The blending hour", aH: "Come in. Sit down. Smell forty things.", bH: "Book a seat at the bar", bP: "One hour, one perfumer, and a 50 ml bottle to take home. AED 420.", confirm: "Hold this seat",
+    steps: [["Smell", "We pass you strips of forty raw materials, one at a time. You just say yes or no."], ["Build", "Your perfumer weighs your three favourites into a first draft, in front of you."], ["Wear", "You wear it for twenty minutes over coffee, then we adjust it until it's yours."]],
+    slots: [["Thursday", "5 PM"], ["Thursday", "7 PM", 1], ["Friday", "4 PM"], ["Friday", "8 PM"], ["Saturday", "11 AM"], ["Saturday", "6 PM", 1]],
+    held: (d, h) => `Your seat is held for ${d} at ${h}. We'll send the address on WhatsApp.`, pick: "Pick a time first.",
+    legal: "Nafha is a concept by Falah Studios. The atelier, perfumers and prices are made up.", made: "Made by Falah Studios" },
+  ar: { ribbon: "موقع تجريبي من فلاح ستوديوز. نفحة محل خيالي.", ribbonLink: "شوف أعمالنا", nBlend: "ركّب عطرك", nNotes: "المكوّنات", nAtelier: "المرسم", nBook: "احجز ساعة تركيب", lang: "English",
+    h1: "عطر ريحته <em>مثل مدينتك.</em>", lede: "نفحة مرسم صغير لتركيب العطور في السعديات. اقعد على البار، شمّ أربعين مادة خام، واطلع بقارورة ما يملكها أحد غيرك في العالم.", ctaBlend: "ابدأ التركيب",
+    kick: "جرّبه هني أول.", blendH: "ثلاث نفحات تصنع عطراً.", size: "٥٠ مل، مسوّى لك", priceV: "٤٢٠ درهم", bookThis: "احجز هالتركيبة", sample: "أرسل لي عيّنة ٥ مل، ٤٥ درهم",
+    tiers: [["الافتتاحية", "أول ساعة"], ["القلب", "العصر"], ["القاعدة", "باكر الصبح"]],
+    n: { bergamot: "برغموت", salt: "ملح البحر", cardamom: "هيل", rose: "ورد طائفي", jasmine: "ياسمين", saffron: "زعفران", oud: "عود", amber: "عنبر", musk: "مسك أبيض" },
+    other: { bergamot: "Bergamot", salt: "Sea salt", cardamom: "Cardamom", rose: "Taif rose", jasmine: "Jasmine", saffron: "Saffron", oud: "Oud", amber: "Amber", musk: "White musk" },
+    d: { bergamot: "حاد ومرّ وأخضر. أول شي تشمّه وأول شي يروح.", salt: "هوا الكورنيش في نوفمبر. نظيف وفيه ملوحة خفيفة.", cardamom: "دلّة يدّتك. دافي وأخضر ومألوف.",
+      rose: "مقطّر في الطائف في أبريل. فيه عسل وحرارة خفيفة، مو ريحة صابون.", jasmine: "يفتح بالليل وريحته قوية. القليل منه يكفي.", saffron: "جلدي وذهبي وشوي معدني. أغلى رف عندنا.",
+      oud: "عود معتّق. دخاني وعميق، ويقعد في الشيلة أيام.", amber: "راتنج دافي وفانيلا. ريحة جلد تحت الشمس.", musk: "ناعم ونظيف مثل القطن المغسول. يخلّي كل شي يدوم." },
+    tierName: ["افتتاحية", "قلب", "قاعدة"],
+    name: { bergamot: "الصبح", salt: "الكورنيش", cardamom: "المجلس", rose: "ورد الطائف", jasmine: "ياسمين", saffron: "زعفران", oud: "بعد المغرب", amber: "تحت الشمس", musk: "على شراشف نظيفة" },
+    blendName: (t, h, b) => `${h} ${b}`, sub: (t) => `بافتتاحية ${t}`, no: "رقم",
+    booked: (n) => `انحفظت. «${n}» بتكون تنتظرك على البار.`, sampled: "العيّنة ٥ مل في الطريق، ومعها بطاقة فيها التركيبة.",
+    notesH: "تسع نفحات على البار الليلة.", notesP: "عندنا أربعين مادة خام. هذي التسع اللي الناس تختارها أول، من الخفيفة اللي تروح بساعة لين اللي تقعد في شيلتك لباكر.",
+    aKick: "ساعة التركيب", aH: "تفضّل. اقعد. شمّ أربعين شي.", bH: "احجز كرسي على البار", bP: "ساعة وحدة، عطّار واحد، وقارورة ٥٠ مل تاخذها معك. ٤٢٠ درهم.", confirm: "احجز الكرسي",
+    steps: [["شمّ", "نعطيك أشرطة لأربعين مادة خام، وحدة وحدة. بس قول إيه أو لا."], ["ركّب", "العطّار يوزن الثلاث اللي حبيتهم في مسودة أولى، قدامك."], ["البسه", "تلبسه عشرين دقيقة مع القهوة، ونعدّله لين يصير لك."]],
+    slots: [["الخميس", "٥ م"], ["الخميس", "٧ م", 1], ["الجمعة", "٤ م"], ["الجمعة", "٨ م"], ["السبت", "١١ ص"], ["السبت", "٦ م", 1]],
+    held: (d, h) => `كرسيك محجوز يوم ${d} الساعة ${h}. بنرسل لك العنوان على الواتساب.`, pick: "اختر وقت أول.",
+    legal: "نفحة فكرة من فلاح ستوديوز. المرسم والعطّارين والأسعار خيالية.", made: "من تصميم فلاح ستوديوز" } };
+let L = new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en";
+const S = { pick: ["bergamot", "rose", "oud"], slot: -1 };
+
+/* ---------- line drawings, colour printed slightly off-register ---------- */
+function icon(k, size = 120, reg = true) {
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 120 120");
+  const col = NOTES[k].c, ink = NOTES[k].dark && !reg ? "#F4EEE3" : "#211711", ln = { fill: "none", stroke: ink, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  const blob = (d) => { if (reg) el("path", { d, fill: col, transform: "translate(7 6)" }, s); };
+  const P = (d) => el("path", { d, ...ln }, s);
+  if (k === "bergamot") { blob("M60 14 A44 44 0 1 1 59.9 14Z"); P("M60 16 A42 42 0 1 1 59.9 16Z"); P("M60 26 A32 32 0 1 1 59.9 26Z"); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; P(`M60 58 L${60 + Math.cos(a) * 30} ${58 + Math.sin(a) * 30}`); } P("M86 20 q14 -14 28 -6 q-10 14 -28 6Z"); }
+  if (k === "salt") { blob("M20 66 l22 -12 l22 12 v26 l-22 12 l-22 -12Z M58 40 l20 -11 l20 11 v24 l-20 11 l-20 -11Z"); [[20, 66, 22], [58, 40, 20], [66, 86, 14]].forEach(([x, y, w]) => { P(`M${x} ${y} l${w} -${w * .55} l${w} ${w * .55} l-${w} ${w * .55}Z`); P(`M${x} ${y} v${w * 1.15} l${w} ${w * .55} v-${w * 1.15} M${x + w * 2} ${y} v${w * 1.15} l-${w} ${w * .55}`); }); }
+  if (k === "cardamom") { blob("M20 80 Q40 30 80 24 Q70 70 20 80Z M50 100 Q74 60 104 62 Q90 96 50 100Z"); P("M18 82 Q38 30 82 22 Q72 72 18 82Z"); P("M22 78 Q48 52 80 24"); P("M48 102 Q72 60 106 60 Q92 98 48 102Z"); P("M52 98 Q80 78 104 62"); }
+  if (k === "rose") { blob("M60 22 C92 22 100 58 84 76 C70 92 44 90 34 74 C22 56 30 22 60 22Z"); P("M60 24 C90 24 98 58 82 74 C68 90 46 88 36 72 C24 54 32 24 60 24Z"); P("M60 40 C74 40 80 56 70 64 C62 70 50 66 50 56 C50 48 56 46 62 50"); P("M44 36 C40 52 48 66 62 70"); P("M80 40 C84 56 78 70 66 74"); P("M58 88 Q54 104 60 116"); P("M57 102 q-18 -6 -24 4 q14 8 24 -4"); }
+  if (k === "jasmine") { blob("M60 60 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0"); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 - 1.57, x = 60 + Math.cos(a) * 26, y = 58 + Math.sin(a) * 26; P(`M60 58 Q${60 + Math.cos(a - .5) * 44} ${58 + Math.sin(a - .5) * 44} ${x + Math.cos(a) * 16} ${y + Math.sin(a) * 16} Q${60 + Math.cos(a + .5) * 44} ${58 + Math.sin(a + .5) * 44} 60 58`); } P("M60 58 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"); }
+  if (k === "saffron") { blob("M24 98 Q50 40 60 20 Q70 40 96 98Z"); P("M60 104 Q40 70 26 30"); P("M60 104 Q54 60 46 18"); P("M60 104 Q66 60 74 16"); P("M60 104 Q82 66 96 32"); [[26, 30], [46, 18], [74, 16], [96, 32]].forEach(([x, y]) => P(`M${x - 4} ${y - 2} q4 -8 8 0`)); }
+  if (k === "oud") { blob("M16 70 L48 42 L96 50 L104 76 L60 96 L22 90Z"); P("M14 68 L46 40 L94 48 L102 74 L58 94 L20 88Z"); P("M24 76 Q50 64 92 60 M28 84 Q56 76 96 70 M34 60 Q56 52 78 52"); P("M70 18 l22 -6 l6 12 l-20 8Z"); P("M74 22 l18 -4"); }
+  if (k === "amber") { blob("M60 14 C80 44 94 60 94 78 A34 34 0 0 1 26 78 C26 60 40 44 60 14Z"); P("M60 16 C78 44 92 60 92 78 A32 32 0 0 1 28 78 C28 60 42 44 60 16Z"); P("M44 76 q2 -14 12 -22"); P("M78 92 A22 22 0 0 1 60 100"); }
+  if (k === "musk") { blob("M28 96 Q20 60 56 30 Q80 14 100 18 Q104 50 80 80 Q60 100 28 96Z"); P("M24 104 Q60 64 100 18"); for (let i = 0; i < 7; i++) { const t = .2 + i * .1, x = 24 + 76 * t, y = 104 - 86 * t; P(`M${x} ${y} q${-12 - i} ${-18 + i * 2} ${-2} ${-34 + i * 3}`); P(`M${x} ${y} q${18 - i} ${6 - i} ${32 - i * 2} ${-2 - i * 2}`); } }
+  s.setAttribute("width", size); s.setAttribute("height", size); return s;
+}
+
+/* hero still life */
+function still() { const w = $("#still"); w.innerHTML = ""; const pos = { rose: [36, 2, -6], saffron: [70, 8, 8], bergamot: [4, 14, 4], oud: [6, 52, -4], musk: [68, 44, 10], jasmine: [38, 36, 0], amber: [40, 70, -8], salt: [72, 76, 4], cardamom: [6, 80, 6] };
+  for (const k of ORDER) { const [x, y, r] = pos[k], d = document.createElement("div"); d.className = "it"; d.style.left = x + "%"; d.style.top = y + "%"; d.style.transform = `rotate(${r}deg)`; d.appendChild(icon(k)); const i = document.createElement("i"); i.textContent = T[L].n[k]; d.appendChild(i); w.appendChild(d); } }
+
+/* ---------- the bottle ---------- */
+const B = $("#bottle"), defs = el("defs", {}, B);
+const body = "M118 250 Q118 214 160 206 L196 200 L196 168 L264 168 L264 200 L300 206 Q342 214 342 250 L342 552 Q342 590 304 590 L156 590 Q118 590 118 552 Z";
+const cp = el("clipPath", { id: "inside" }, defs); el("path", { d: body }, cp);
+el("ellipse", { cx: 236, cy: 604, rx: 150, ry: 12, fill: "#211711", opacity: .18 }, B);
+const liquid = el("g", { "clip-path": "url(#inside)" }, B);
+const bands = [0, 1, 2].map(() => el("g", {}, liquid));
+const levels = [[226, 336], [336, 456], [456, 600]];   // top, heart, base strata (y from, y to)
+bands.forEach((g, i) => { const y = levels[i][0]; let d = `M60 ${y}`; for (let x = 60; x <= 940; x += 40) d += ` q10 ${i % 2 ? -9 : 9} 20 0 t20 0`; d += ` V620 H60 Z`; const p = el("path", { d, class: "wv" }, g); p.style.transition = "fill .6s"; p.style.animation = `wv${i} ${5 + i * 1.5}s linear infinite`; g.p = p; });
+const kf = document.createElement("style"); kf.textContent = [0, 1, 2].map((i) => `@keyframes wv${i}{from{transform:translateX(${i % 2 ? -40 : 0}px)}to{transform:translateX(${i % 2 ? 0 : -40}px)}}`).join("") + ".wv{transform-box:view-box}"; document.head.appendChild(kf);
+el("path", { d: body, fill: "none", stroke: "#211711", "stroke-width": 3 }, B);
+el("path", { d: "M140 262 Q140 236 164 230", fill: "none", stroke: "#fff", "stroke-width": 8, "stroke-linecap": "round", opacity: .65 }, B);
+el("path", { d: "M140 300 V520", stroke: "#fff", "stroke-width": 8, "stroke-linecap": "round", opacity: .35 }, B);
+// stopper: faceted sphere
+el("path", { d: "M186 168 L274 168 L268 150 L192 150 Z", fill: "#D9CFC0", stroke: "#211711", "stroke-width": 3, "stroke-linejoin": "round" }, B);
+el("circle", { cx: 230, cy: 92, r: 64, fill: "#F4EEE3", stroke: "#211711", "stroke-width": 3 }, B);
+el("path", { d: "M230 28 L230 156 M172 66 Q230 96 288 66 M172 118 Q230 88 288 118 M196 38 Q214 92 196 146 M264 38 Q246 92 264 146", fill: "none", stroke: "#211711", "stroke-width": 1.8, opacity: .55 }, B);
+// label
+el("rect", { x: 160, y: 380, width: 140, height: 150, fill: "#F4EEE3", stroke: "#211711", "stroke-width": 2.5 }, B);
+const lbl = { no: el("text", { x: 230, y: 410, "text-anchor": "middle", "font-family": "Serif, Ruqaa", "font-size": 16 }, B), name: el("text", { x: 230, y: 448, "text-anchor": "middle", "font-family": "Serif, Ruqaa", "font-style": "italic", "font-size": 23 }, B), name2: el("text", { x: 230, y: 474, "text-anchor": "middle", "font-family": "Serif, Ruqaa", "font-style": "italic", "font-size": 23 }, B), foot: el("text", { x: 230, y: 514, "text-anchor": "middle", "font-family": "Sans, Plex Arabic", "font-size": 10.5, "letter-spacing": ".06em" }, B) };
+el("path", { d: "M180 490 H280", stroke: "#211711", "stroke-width": 1 }, B);
+// the three note tags hanging on the right
+const tags = [0, 1, 2].map((i) => { const g = el("g", {}, B); const y = [281, 396, 523][i]; el("path", { d: `M342 ${y} H372`, stroke: "#211711", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, g); const c = el("g", { transform: `translate(368 ${y - 30})` }, g); g.c = c; g.t = el("text", { x: 438, y: y + 44, "text-anchor": "middle", "font-family": "Serif, Ruqaa", "font-style": "italic", "font-size": 17 }, g); return g; });
+
+function blendName() { const t = T[L], [a, b, c] = S.pick; return [t.name[b], t.name[c], t.name[a]]; }
+function drawBottle() {
+  const t = T[L];
+  S.pick.forEach((k, i) => { bands[i].p.setAttribute("fill", NOTES[k].c); tags[i].c.innerHTML = ""; const ic = icon(k, 60); tags[i].c.appendChild(ic); ic.setAttribute("x", 0); ic.setAttribute("y", 0); tags[i].t.textContent = t.n[k]; });
+  const [h, b, top] = blendName(), num = 100 + ORDER.indexOf(S.pick[0]) * 37 + ORDER.indexOf(S.pick[1]) * 11 + ORDER.indexOf(S.pick[2]) * 3;
+  lbl.no.textContent = `${t.no} ${L === "ar" ? num.toLocaleString("ar-EG") : num}`; lbl.name.textContent = h; lbl.name2.textContent = b; lbl.foot.textContent = L === "ar" ? "نفحة، السعديات" : "NAFHA, SAADIYAT";
+  document.querySelector(".blend").style.setProperty("--field", NOTES[S.pick[1]].c);
+  document.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", S.pick[+o.dataset.tier] === o.dataset.k ? "true" : "false"));
+}
+function tiers() { const w = $("#tiers"); w.innerHTML = ""; T[L].tiers.forEach(([n, sub], i) => { const row = document.createElement("div"); row.className = "tier"; row.innerHTML = `<span>${n}<small>${sub}</small></span><div class="opts"></div>`;
+  ORDER.filter((k) => NOTES[k].tier === i).forEach((k) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.k = k; b.dataset.tier = i; b.innerHTML = `<span class="dot" style="background:${NOTES[k].c}"></span>${T[L].n[k]}`; b.querySelector(".dot").appendChild(icon(k, 30, false));
+    b.onclick = () => { S.pick[i] = k; $("#msg").textContent = ""; drawBottle(); }; row.querySelector(".opts").appendChild(b); }); w.appendChild(row); }); }
+$("#bookThis").onclick = () => { const [h, b] = blendName(); $("#msg").textContent = T[L].booked(`${h} ${b}`); };
+$("#sample").onclick = () => { $("#msg").textContent = T[L].sampled; };
+
+function bandsBuild() { const w = $("#bands"); w.innerHTML = ""; ORDER.forEach((k) => { const n = NOTES[k], d = document.createElement("div"); d.className = "band" + (n.dark ? " dark" : ""); d.style.background = n.c;
+  d.innerHTML = `<div class="ic"></div><h3>${T[L].n[k]}<span class="tierTag">${T[L].tierName[n.tier]}</span></h3><p>${T[L].d[k]}</p><div class="other">${T[L].other[k]}</div>`; d.querySelector(".ic").appendChild(icon(k, 112, !n.dark)); w.appendChild(d); }); }
+function stepsBuild() { $("#steps").innerHTML = T[L].steps.map(([h, p], i) => `<li><b>${L === "ar" ? "١٢٣"[i] : i + 1}</b><div><h4>${h}</h4><p>${p}</p></div></li>`).join(""); }
+function slotsBuild() { const w = $("#slots"); w.innerHTML = ""; T[L].slots.forEach(([d, h, full], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.disabled = !!full; b.innerHTML = `${h}<small>${d}</small>`; b.setAttribute("aria-pressed", S.slot === i ? "true" : "false");
+  b.onclick = () => { S.slot = i; $("#bmsg").textContent = ""; slotsBuild(); }; w.appendChild(b); }); }
+$("#confirm").onclick = () => { const s = T[L].slots[S.slot]; $("#bmsg").textContent = s ? T[L].held(s[0], s[1]) : T[L].pick; };
+
+function apply() { const t = T[L]; document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach((e) => { const v = t[e.dataset.t]; if (typeof v === "string") e.innerHTML = v; }); $("#lang").textContent = t.lang; $("#msg").textContent = ""; $("#bmsg").textContent = "";
+  still(); tiers(); bandsBuild(); stepsBuild(); slotsBuild(); drawBottle(); }
+$("#lang").onclick = () => { L = L === "en" ? "ar" : "en"; const u = new URL(location); if (L === "ar") u.searchParams.set("lang", "ar"); else u.searchParams.delete("lang"); history.replaceState(null, "", u); apply(); };
+window.__nafha = { pick(i, k) { S.pick[i] = k; $("#msg").textContent = ""; drawBottle(); }, lang(l) { L = l; apply(); }, S };
+apply();
+})();
+</script>
+</body>
+</html>

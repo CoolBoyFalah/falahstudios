@@ -18,8 +18,8 @@
     {"src": "assets/**", "use": "@vercel/static"},
     {"src": "sweetory/**", "use": "@vercel/static"},
     {"src": "triples/**", "use": "@vercel/static"},
-    {"src": "bandeja/**", "use": "@vercel/static"},
-    {"src": "mizan/**", "use": "@vercel/static"},
+    {"src": "regag/**", "use": "@vercel/static"},
+    {"src": "nafha/**", "use": "@vercel/static"},
     {"src": "triples-pay/index.js", "use": "@vercel/node"}
   ],
   "routes": [
@@ -30,7 +30,7 @@
     {"src": "/", "dest": "/index.html"},
     {"src": "/triples/pay", "dest": "/triples-pay/index.js"},
     {"src": "/labs/?", "dest": "/labs.html"},
-    {"src": "/(ar|sweetory|bandeja|mizan|triples|privacy|terms|refunds|cookies)/?", "dest": "/$1/index.html"},
+    {"src": "/(ar|sweetory|regag|nafha|triples|privacy|terms|refunds|cookies)/?", "dest": "/$1/index.html"},
     {"src": "/ar/(privacy|terms|refunds|cookies)/?", "dest": "/ar/$1/index.html"},
     {"src": "/(.*)", "status": 404, "dest": "/404.html"}
   ]
