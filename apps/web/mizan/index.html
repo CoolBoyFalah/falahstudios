@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan Dental & Skin | A concept by Falah Studios</title>
+<meta name="description" content="A concept website by Falah Studios: appointment booking for an imaginary dental and skin clinic in Abu Dhabi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2322262A'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%231E8A5A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(/mizan/fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(/mizan/fonts/PlexArabic-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:"Plex Arabic";src:url(/mizan/fonts/PlexArabic-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+:root{
+  --porcelain:#F1F2EE; --white:#FFFFFF; --graphite:#22262A; --steel:#8C9298; --rule:#D6D8D3; --signal:#1E8A5A; --body:#4A5056; --panel:#E4E6E1;
+  --sans:"Instrument Sans","Plex Arabic",system-ui,sans-serif; --gut:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--porcelain);color:var(--graphite);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+:lang(ar) body{line-height:1.75}
+a{color:inherit} button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px)}
+.concept{background:var(--graphite);color:var(--porcelain);font-size:14px;text-align:center;padding:9px 16px}
+.concept a{color:#9FD6B9;text-underline-offset:3px}
+
+nav .wrap{display:flex;align-items:center;gap:32px;height:84px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.logo span{font-size:15px;color:var(--steel)}
+nav .links{display:flex;gap:28px;margin-inline-start:auto;font-size:16px}
+nav .links a{text-decoration:none;color:var(--body)} nav .links a:hover{color:var(--graphite)}
+.lang{font-size:16px;color:var(--body);border-bottom:1px solid var(--steel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:600;background:var(--graphite);color:var(--porcelain);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--graphite);box-shadow:inset 0 0 0 1.5px var(--graphite)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,104px) 0 clamp(56px,8vw,120px)}
+.hero .grid{align-items:center;row-gap:48px}
+.hero .txt{grid-column:1 / span 6}
+.hero h1{font-size:clamp(2.9rem,6vw,5.6rem);line-height:1;font-weight:600;letter-spacing:-.035em;font-stretch:88%}
+:lang(ar) .hero h1{letter-spacing:0;line-height:1.2;font-stretch:100%}
+.hero .lead{margin-top:26px;font-size:clamp(1.05rem,1.35vw,1.25rem);color:var(--body);max-width:30em}
+.who{display:flex;gap:32px;margin-top:40px;padding-top:22px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.who div{font-size:15px;color:var(--steel)} .who b{display:block;color:var(--graphite);font-size:17px;font-weight:600}
+
+/* instrument */
+.device{grid-column:7 / span 6;background:var(--panel);border-radius:28px;padding:clamp(20px,2.6vw,36px);box-shadow:inset 0 1px 0 #fff,0 30px 60px -30px rgba(34,38,42,.35),0 2px 0 #C9CCC6}
+.dev-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:9px 16px;font-size:15px;font-weight:500;background:var(--white);color:var(--body);box-shadow:0 1px 0 #C9CCC6}
+.chip[aria-pressed="true"]{background:var(--graphite);color:var(--porcelain);box-shadow:none}
+.days{margin-top:10px}
+.days .chip{min-width:58px;text-align:center;padding:8px 10px;line-height:1.2}
+.days .chip small{display:block;font-size:12px;opacity:.7}
+.dialbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:clamp(18px,2.4vw,30px)}
+#dial{width:100%;max-width:380px;aspect-ratio:1;touch-action:none;cursor:grab;display:block;margin:0 auto}
+#dial:active{cursor:grabbing}
+.readout .lbl{font-size:15px;color:var(--steel)}
+.readout .time{white-space:nowrap;font-size:clamp(2.2rem,3.3vw,3.2rem);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05;margin:4px 0 6px}
+.readout .date{font-size:17px;color:var(--body)}
+.readout .doc{margin-top:14px;font-size:15px;color:var(--body);display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--signal);display:inline-block;flex:0 0 10px}
+.readout .btn{margin-top:22px;width:100%}
+.held{display:none;margin-top:14px;font-size:15px;background:var(--white);border-radius:14px;padding:12px 14px;gap:10px;align-items:flex-start}
+.held.show{display:flex}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,128px) 0;border-top:1px solid var(--rule)}
+.sec h2{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-stretch:88%}
+:lang(ar) .sec h2{letter-spacing:0;line-height:1.3;font-stretch:100%}
+.sec .intro{grid-column:1 / span 4}
+.sec .intro p{margin-top:16px;color:var(--body);max-width:26em}
+.table{grid-column:6 / span 7}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.row:first-child{border-top:1.5px solid var(--graphite)}
+.row b{font-weight:600;font-size:19px} .row p{font-size:15px;color:var(--steel);margin-top:2px}
+.row span{font-variant-numeric:tabular-nums;color:var(--body)} .row span:last-child{text-align:end}
+.steps{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+.steps div{border-top:1.5px solid var(--graphite);padding-top:16px}
+.steps .n{font-size:15px;color:var(--signal);font-weight:600;font-variant-numeric:tabular-nums}
+.steps h3{font-size:21px;font-weight:600;margin-top:6px}
+.steps p{color:var(--body);margin-top:6px;font-size:17px}
+.docs{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.docs article{background:var(--white);border-radius:20px;padding:24px}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:21px;margin-bottom:18px}
+.docs b{font-size:19px;font-weight:600;display:block} .docs span{font-size:15px;color:var(--steel)}
+.docs p{margin-top:12px;font-size:16px;color:var(--body)}
+footer{background:var(--graphite);color:var(--porcelain);padding:56px 0 40px}
+footer .grid{row-gap:28px}
+footer h2{grid-column:1 / span 6;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+footer .cols{grid-column:8 / span 5;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:16px;color:#C9CCC6}
+footer .cols b{display:block;color:var(--porcelain);font-weight:600;margin-bottom:6px}
+footer .small{grid-column:1 / -1;border-top:1px solid #3A3F44;padding-top:20px;font-size:14px;color:#9AA0A6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .small a{color:#9FD6B9}
+
+@media (max-width:1020px){
+  .hero .txt,.device,.sec .intro,.table,.steps,.docs,footer h2,footer .cols{grid-column:1 / -1}
+  .sec .intro{margin-bottom:36px}
+  nav .links a{display:none}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .dialbox{grid-template-columns:minmax(0,1fr)}
+  .docs,.steps{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) auto}.row span:nth-child(2){display:none}
+  nav .btn{display:none}
+  .days{flex-wrap:nowrap;overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">A concept website by Falah Studios. Mizan is an imaginary clinic. <a href="https://www.falahstudios.com/#work">See our work</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Mizan Dental and Skin"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#22262A"/><line x1="6" y1="17" x2="28" y2="17" stroke="#F1F2EE" stroke-width="2"/><circle cx="17" cy="17" r="4" fill="#1E8A5A"/></svg><b data-i="brand">Mizan</b><span data-i="brand2">Dental & Skin</span></a>
+  <div class="links"><a href="#treatments" data-i="n1">Treatments</a><a href="#visit" data-i="n2">Your visit</a><a href="#doctors" data-i="n3">Doctors</a><button class="lang" id="lang" type="button">عربي</button></div>
+  <a class="btn" href="#top" data-i="ncta">Book a time</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap grid">
+  <div class="txt">
+    <h1 data-i="h1">A clinic that runs on time.</h1>
+    <p class="lead" data-i="lead">Dentists and dermatologists under one roof in Al Bateen. Turn the dial to choose your time, and it's held for you while you confirm.</p>
+    <div class="who"><div><b data-i="w1">Dental</b><span data-i="w1s">check-ups, whitening, aligners</span></div><div><b data-i="w2">Skin</b><span data-i="w2s">consultations, peels, laser</span></div><div><b data-i="w3">Open late</b><span data-i="w3s">until 9 PM, six days</span></div></div>
+  </div>
+
+  <section class="device" aria-labelledby="devT">
+    <h2 id="devT" class="lbl" style="font-size:15px;color:var(--steel);font-weight:500;margin-bottom:10px" data-i="devT">What do you need?</h2>
+    <div class="dev-row" id="treat" role="group" aria-labelledby="devT"></div>
+    <div class="dev-row days" id="days" role="group" aria-label="Day"></div>
+    <div class="dialbox">
+      <svg id="dial" viewBox="0 0 400 400" role="slider" tabindex="0" aria-label="Appointment time" aria-valuemin="0" aria-valuemax="23"></svg>
+      <div class="readout" aria-live="polite">
+        <div class="lbl" data-i="yours">Your time</div>
+        <div class="time" id="rTime"></div>
+        <div class="date" id="rDate"></div>
+        <div class="doc"><span class="dot"></span><span id="rDoc"></span></div>
+        <button class="btn" id="hold" type="button"></button>
+        <div class="held" id="held"><span class="dot" style="margin-top:6px"></span><span id="heldTxt"></span></div>
+      </div>
+    </div>
+  </section>
+</div></header>
+
+<section class="sec" id="treatments"><div class="wrap grid">
+  <div class="intro"><h2 data-i="tH">Treatments, and what they cost.</h2><p data-i="tP">Every price is written before you book. No surprises at the front desk.</p></div>
+  <div class="table" id="tbl"></div>
+</div></section>
+
+<section class="sec" id="visit"><div class="wrap grid">
+  <div class="intro"><h2 data-i="vH">Your visit, start to finish.</h2><p data-i="vP">Four steps, and you know what happens at each one.</p></div>
+  <div class="steps">
+    <div><span class="n">1</span><h3 data-i="s1h">Book on the dial</h3><p data-i="s1p">Pick a treatment and a time. We hold it while you confirm on WhatsApp.</p></div>
+    <div><span class="n">2</span><h3 data-i="s2h">A reminder the day before</h3><p data-i="s2p">With the address, parking and what to bring. Reply to move it.</p></div>
+    <div><span class="n">3</span><h3 data-i="s3h">Seen on time</h3><p data-i="s3p">We book fewer patients per hour, so your time is your time.</p></div>
+    <div><span class="n">4</span><h3 data-i="s4h">A plan you can read</h3><p data-i="s4p">Your doctor sends a written plan and its cost, in Arabic or English.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="doctors"><div class="wrap grid">
+  <div class="intro"><h2 data-i="dH">Who you'll see.</h2><p data-i="dP">Three doctors, one front desk that answers.</p></div>
+  <div class="docs">
+    <article><div class="mono">NH</div><b data-i="d1">Dr. Noura Hamad</b><span data-i="d1r">Dentist</span><p data-i="d1p">Check-ups, fillings and aligners. Patient with nervous patients.</p></article>
+    <article><div class="mono">KS</div><b data-i="d2">Dr. Karim Saleh</b><span data-i="d2r">Cosmetic dentist</span><p data-i="d2p">Whitening and veneers, planned with you on screen first.</p></article>
+    <article><div class="mono">LA</div><b data-i="d3">Dr. Layla Aziz</b><span data-i="d3r">Dermatologist</span><p data-i="d3p">Acne, pigmentation and laser. Starts with a skin consultation.</p></article>
+  </div>
+</div></section>
+
+<footer><div class="wrap grid">
+  <h2 data-i="fH">Al Bateen, next to the park. Parking under the building.</h2>
+  <div class="cols"><div><b data-i="fh1">Hours</b><span data-i="fh1v">Sunday to Friday, 9 AM to 9 PM</span></div><div><b data-i="fh2">Contact</b><span data-i="fh2v">WhatsApp and calls, same number</span></div></div>
+  <div class="small"><span data-i="foot">Mizan Dental & Skin is a concept by Falah Studios. The clinic, doctors and prices are made up.</span><a href="https://www.falahstudios.com" data-i="footl">Made by Falah Studios</a></div>
+</div></footer>
+
+<script>
+(() => {
+  const T = { en: {}, ar: {
+    concept: 'موقع تجريبي من فلاح ستوديوز. ميزان عيادة خيالية. <a href="https://www.falahstudios.com/ar/#work">شوف أعمالنا</a>',
+    brand: "ميزان", brand2: "للأسنان والبشرة", n1: "العلاجات", n2: "زيارتك", n3: "الأطباء", ncta: "احجز موعد",
+    h1: "عيادة مواعيدها مضبوطة.", lead: "أطباء أسنان وجلدية تحت سقف واحد في البطين. لفّ القرص واختر وقتك، ونحجزه لك لين تأكد.",
+    w1: "الأسنان", w1s: "فحص، تبييض، تقويم شفاف", w2: "البشرة", w2s: "استشارات، تقشير، ليزر", w3: "مفتوحين لين متأخر", w3s: "لين 9 بالليل، ستة أيام",
+    devT: "وش تحتاج؟", yours: "موعدك",
+    tH: "العلاجات، وكم تكلف.", tP: "كل سعر مكتوب قبل ما تحجز. لا مفاجآت عند الاستقبال.",
+    vH: "زيارتك، من البداية للنهاية.", vP: "أربع خطوات، وتعرف وش يصير في كل وحدة.",
+    s1h: "احجز على القرص", s1p: "اختر العلاج والوقت. نحجزه لك لين تأكد على واتساب.", s2h: "تذكير قبلها بيوم", s2p: "فيه العنوان والمواقف ووش تجيب معك. رد عليه إذا تبي تغيّر.",
+    s3h: "تدخل على وقتك", s3p: "نحجز مرضى أقل في الساعة، عشان وقتك يكون لك.", s4h: "خطة مكتوبة وواضحة", s4p: "الطبيب يرسل لك الخطة وتكلفتها، بالعربي أو الإنجليزي.",
+    dH: "مين بتشوف.", dP: "ثلاث أطباء، واستقبال يرد عليك.",
+    d1: "د. نورة حمد", d1r: "طبيبة أسنان", d1p: "فحص وحشوات وتقويم شفاف. صبورة مع اللي يخافون من الأسنان.",
+    d2: "د. كريم صالح", d2r: "تجميل الأسنان", d2p: "تبييض وفينير، يخطط لها معك على الشاشة قبل.",
+    d3: "د. ليلى عزيز", d3r: "طبيبة جلدية", d3p: "حبوب وتصبغات وليزر. تبدأ باستشارة للبشرة.",
+    fH: "البطين، جنب الحديقة. المواقف تحت المبنى.", fh1: "الدوام", fh1v: "من الأحد للجمعة، من 9 الصبح لين 9 بالليل", fh2: "التواصل", fh2v: "واتساب واتصال، نفس الرقم",
+    foot: "ميزان للأسنان والبشرة فكرة تجريبية من فلاح ستوديوز. العيادة والأطباء والأسعار كلها خيال.", footl: "من تصميم فلاح ستوديوز",
+  } };
+  document.querySelectorAll("[data-i]").forEach((el) => (T.en[el.dataset.i] = el.innerHTML));
+  let lang = "en";
+  const TREAT = [
+    { id: "check", en: "Check-up & clean", ar: "فحص وتنظيف", min: 45, price: 350, doc: 0 },
+    { id: "white", en: "Whitening", ar: "تبييض", min: 60, price: 1200, doc: 1 },
+    { id: "skin", en: "Skin consultation", ar: "استشارة بشرة", min: 30, price: 300, doc: 2 },
+    { id: "laser", en: "Laser session", ar: "جلسة ليزر", min: 45, price: 650, doc: 2 },
+  ];
+  const DOCS = [{ en: "Dr. Noura Hamad", ar: "د. نورة حمد" }, { en: "Dr. Karim Saleh", ar: "د. كريم صالح" }, { en: "Dr. Layla Aziz", ar: "د. ليلى عزيز" }];
+  const DAYS = [
+    { en: "Mon", ar: "الإثنين", d: 5 }, { en: "Tue", ar: "الثلاثاء", d: 6 }, { en: "Wed", ar: "الأربعاء", d: 7 }, { en: "Thu", ar: "الخميس", d: 8 }, { en: "Fri", ar: "الجمعة", d: 9 }, { en: "Sun", ar: "الأحد", d: 11 },
+  ];
+  // 24 half-hour slots, 9:00 AM .. 8:30 PM
+  const SL = Array.from({ length: 24 }, (_, i) => 9 * 60 + i * 30);
+  const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; const ap = h < 12 ? (lang === "ar" ? "ص" : "AM") : (lang === "ar" ? "م" : "PM"); return `${h12}:${String(mm).padStart(2, "0")} ${ap}`; };
+  const taken = (day, i) => ((day * 7 + i * 5) % 11 < 4) || i === 7 || i === 8; // deterministic pattern; 12:30-1:30 is lunch
+  const st = { t: 0, day: 1, slot: 15, held: false };
+  const A0 = -150, A1 = 150, ang = (i) => A0 + (A1 - A0) * (i / (SL.length - 1));
+  const dial = document.getElementById("dial");
+  const P = (a, r) => { const rad = (a - 90) * Math.PI / 180; return [200 + r * Math.cos(rad), 200 + r * Math.sin(rad)]; };
+  function drawDial() {
+    let s = `<defs><radialGradient id="kg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9EBE6"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="190" fill="#F1F2EE"/><circle cx="200" cy="200" r="190" fill="none" stroke="#C9CCC6" stroke-width="1.5"/>`;
+    SL.forEach((m, i) => {
+      const a = ang(i), full = m % 60 === 0, tk = taken(st.day, i);
+      const [x1, y1] = P(a, full ? 150 : 160), [x2, y2] = P(a, 176);
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${tk ? "#C9CCC6" : "#22262A"}" stroke-width="${full ? 3 : 2}" stroke-linecap="round"/>`;
+      if (!tk) { const [dx, dy] = P(a, 184); s += `<circle cx="${dx}" cy="${dy}" r="3.2" fill="#1E8A5A"/>`; }
+      if (full && (Math.floor(m / 60) % 2 === 1)) { const [lx, ly] = P(a, 128); s += `<text x="${lx}" y="${ly + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="#8C9298" font-family="Instrument Sans, sans-serif">${((Math.floor(m / 60) + 11) % 12) + 1}</text>`; }
+    });
+    const a = ang(st.slot), [px, py] = P(a, 84);
+    s += `<circle cx="200" cy="200" r="100" fill="url(#kg)" stroke="#C9CCC6" stroke-width="1.5"/>
+      <g id="knob" style="transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:200px 200px;transform:rotate(${a}deg)">
+        <line x1="200" y1="200" x2="200" y2="112" stroke="#22262A" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="116" r="9" fill="#1E8A5A"/></g>
+      <circle cx="200" cy="200" r="12" fill="#22262A"/>`;
+    dial.innerHTML = s;
+    dial.setAttribute("aria-valuenow", st.slot); dial.setAttribute("aria-valuetext", fmt(SL[st.slot]));
+  }
+  function nearestFree(i, dir = 0) {
+    if (!taken(st.day, i)) return i;
+    for (let k = 1; k < 24; k++) { const a = i + k, b = i - k;
+      if (dir >= 0 && a < 24 && !taken(st.day, a)) return a; if (dir <= 0 && b >= 0 && !taken(st.day, b)) return b; }
+    return i;
+  }
+  function render() {
+    const L = lang;
+    document.getElementById("treat").innerHTML = TREAT.map((t, i) => `<button class="chip" type="button" data-i2="${i}" aria-pressed="${i === st.t}">${t[L]}</button>`).join("");
+    document.getElementById("days").innerHTML = DAYS.map((d, i) => `<button class="chip" type="button" data-d="${i}" aria-pressed="${i === st.day}">${d[L]}<small>${d.d}</small></button>`).join("");
+    document.querySelectorAll("#treat .chip").forEach((b) => b.onclick = () => { st.t = +b.dataset.i2; st.held = false; render(); });
+    document.querySelectorAll("#days .chip").forEach((b) => b.onclick = () => { st.day = +b.dataset.d; st.slot = nearestFree(st.slot); st.held = false; render(); });
+    drawDial();
+    const t = TREAT[st.t], d = DAYS[st.day], time = fmt(SL[st.slot]);
+    document.getElementById("rTime").textContent = time;
+    document.getElementById("rDate").textContent = L === "ar" ? `${d.ar} ${d.d} يناير، ${t.min} دقيقة` : `${d.en} ${d.d} January, ${t.min} minutes`;
+    document.getElementById("rDoc").textContent = L === "ar" ? `مع ${DOCS[t.doc].ar}، ${t.price} درهم` : `With ${DOCS[t.doc].en}, AED ${t.price.toLocaleString("en")}`;
+    document.getElementById("hold").textContent = L === "ar" ? `احجز لي ${time}` : `Hold ${time} for me`;
+    document.getElementById("held").classList.toggle("show", st.held);
+    document.getElementById("heldTxt").textContent = L === "ar" ? `محجوز لك 10 دقايق. أرسلنا لك رسالة على واتساب عشان تأكد.` : `Held for 10 minutes. We sent you a WhatsApp message to confirm.`;
+    document.getElementById("tbl").innerHTML = TREAT.map((x) => `<div class="row"><div><b>${x[L]}</b><p>${DOCS[x.doc][L]}</p></div><span>${L === "ar" ? `${x.min} دقيقة` : `${x.min} min`}</span><span>${L === "ar" ? `${x.price} درهم` : `AED ${x.price.toLocaleString("en")}`}</span></div>`).join("");
+  }
+  // dial interaction
+  let drag = false;
+  const toSlot = (e) => { const r = dial.getBoundingClientRect(); const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    let a = Math.atan2(x, -y) * 180 / Math.PI; a = Math.max(A0, Math.min(A1, a)); const i = Math.round((a - A0) / (A1 - A0) * 23); return nearestFree(i); };
+  dial.addEventListener("pointerdown", (e) => { drag = true; dial.setPointerCapture(e.pointerId); st.slot = toSlot(e); st.held = false; render(); });
+  dial.addEventListener("pointermove", (e) => { if (!drag) return; const s = toSlot(e); if (s !== st.slot) { st.slot = s; st.held = false; render(); } });
+  dial.addEventListener("pointerup", () => (drag = false));
+  dial.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (!d) return; e.preventDefault();
+    let i = st.slot + d; while (i >= 0 && i < 24 && taken(st.day, i)) i += d; if (i >= 0 && i < 24) { st.slot = i; st.held = false; render(); } });
+  document.getElementById("hold").addEventListener("click", () => { st.held = true; render(); });
+  window.__mizanSet = (o) => { Object.assign(st, o); render(); };
+  document.getElementById("lang").addEventListener("click", () => {
+    lang = lang === "en" ? "ar" : "en"; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach((el) => { const v = T[lang][el.dataset.i]; if (v != null) el.innerHTML = v; });
+    document.getElementById("lang").textContent = lang === "ar" ? "English" : "عربي"; render();
+  });
+  st.slot = nearestFree(st.slot);
+  if (new URLSearchParams(location.search).get("lang") === "ar") document.getElementById("lang").click(); else render();
+})();
+</script>
+</body>
+</html>

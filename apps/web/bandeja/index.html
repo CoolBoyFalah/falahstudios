@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandeja Padel Club | A concept by Falah Studios</title>
+<meta name="description" content="A concept website by Falah Studios: court booking for an imaginary padel club in Abu Dhabi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232347C6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E4F03B'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Archivo";src:url(/bandeja/fonts/Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(/bandeja/fonts/PlexArabic-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:"Plex Arabic";src:url(/bandeja/fonts/PlexArabic-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+:root{
+  --court:#2347C6; --court2:#1D3CAE; --ink:#121A4F; --line:#F6F6EF; --ball:#E4F03B; --glass:#A9CBEA; --paper:#F6F6EF; --mute:#5D6690;
+  --sans:"Archivo","Plex Arabic",system-ui,sans-serif;
+  --gut:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:lang(ar) body{line-height:1.7}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.95}
+:lang(ar) .x{font-stretch:100%;letter-spacing:0;line-height:1.15}
+
+/* concept ribbon */
+.concept{background:var(--ink);color:var(--line);font-size:14px;text-align:center;padding:9px 16px}
+.concept a{color:var(--ball);text-underline-offset:3px}
+
+/* nav */
+nav{background:var(--court);color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:.01em}
+.logo svg{width:38px;height:38px}
+nav .links{display:flex;gap:26px;margin-inline-start:auto;font-size:16px;font-weight:500}
+nav .links a{text-decoration:none;opacity:.86}
+nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.lang{font-size:16px;font-weight:600;border:2px solid rgba(246,246,239,.4);border-radius:40px;padding:6px 14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ball);color:var(--ink);font-weight:700;border-radius:40px;padding:12px 22px;text-decoration:none;font-size:16px}
+.cta.big{padding:18px 30px;font-size:19px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+
+/* hero */
+.hero{background:var(--court);color:var(--line);padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(3rem,6.6vw,6.4rem)}
+.hero h1 .slot{color:var(--ball);white-space:nowrap}
+.hero .lead{font-size:clamp(1.05rem,1.4vw,1.3rem);margin-top:22px;max-width:30em;opacity:.9}
+.facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.facts div{border-top:2px solid rgba(246,246,239,.35);padding-top:10px;min-width:120px}
+.facts b{display:block;font-stretch:125%;font-size:28px;font-weight:800}
+.facts span{font-size:15px;opacity:.78}
+
+/* club map */
+.map{position:relative;background:var(--court2);border-radius:22px;padding:clamp(14px,1.8vw,24px);box-shadow:inset 0 0 0 2px rgba(246,246,239,.14)}
+.map-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:15px}
+.map-top b{font-size:17px}
+.legend{display:flex;gap:16px;opacity:.85}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-inline-end:6px}
+.courts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);position:relative}
+.court{position:relative;aspect-ratio:2/1;border-radius:6px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.court svg{display:block;width:100%;height:100%}
+.court .num{position:absolute;inset-inline-start:10px;top:6px;background:var(--court2);padding:0 6px;border-radius:4px;font-stretch:125%;font-weight:800;font-size:clamp(14px,1.3vw,18px)}
+.court .tag{position:absolute;inset-inline-end:8px;bottom:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(18,26,79,.55)}
+.court.busy{opacity:.42;cursor:not-allowed}
+.court.free:hover{transform:translateY(-3px)}
+.court.on{transform:translateY(-3px)}
+.court.on svg .turf{fill:#2E57E0}
+.court.on::after{content:"";position:absolute;inset:-5px;border:3px solid var(--ball);border-radius:10px;pointer-events:none}
+#arc{position:absolute;inset:0;pointer-events:none;overflow:visible}
+
+/* booking panel */
+.book{margin-top:16px;background:var(--line);color:var(--ink);border-radius:16px;padding:clamp(16px,1.8vw,22px)}
+.book h2{font-size:18px;font-weight:700;margin-bottom:12px}
+.times{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.times button{flex:0 0 auto;border:2px solid #D8DAE6;border-radius:12px;padding:10px 14px;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.times button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--line)}
+.split{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
+.split .sum{font-size:16px;color:var(--mute)}
+.split .sum b{display:block;font-size:22px;color:var(--ink)}
+.players{display:flex;align-items:center;gap:6px}
+.players button{width:38px;height:38px;border-radius:50%;border:2px solid #D8DAE6;font-weight:700}
+.players button[aria-pressed="true"]{background:var(--ball);border-color:var(--ball)}
+.done{display:none;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:12px;background:#E9F4D0;font-weight:600}
+.done.show{display:flex}
+.done svg{flex:0 0 28px}
+
+/* pictograms */
+.sec{padding:clamp(64px,9vw,128px) 0}
+.sec h2.x{font-size:clamp(2.2rem,4.6vw,4.2rem);max-width:14ch}
+.picto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.picto article{border-top:4px solid var(--ink);padding-top:22px}
+.picto svg{width:88px;height:88px;margin-bottom:18px}
+.picto h3{font-size:22px;font-weight:700;font-stretch:112%}
+.picto p{color:var(--mute);margin-top:6px;font-size:17px;max-width:24ch}
+
+/* open matches */
+.matches{background:var(--ink);color:var(--line)}
+.matches .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.matches .head p{max-width:32em;opacity:.8}
+.mlist{margin-top:clamp(32px,4vw,56px);border-top:2px solid rgba(246,246,239,.2)}
+.m{display:grid;grid-template-columns:150px minmax(0,1fr) 180px 130px;align-items:center;gap:20px;padding:22px 0;border-bottom:2px solid rgba(246,246,239,.2)}
+.m .when{font-stretch:125%;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.m .who{display:flex;align-items:center;gap:14px}
+.seats{display:flex;gap:6px}
+.seats i{width:30px;height:30px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:var(--ink)}
+.seats i.open{background:transparent;border:2px dashed var(--ball)}
+.lvl{font-size:15px;opacity:.8}
+.m .join{border:2px solid var(--ball);color:var(--ball);border-radius:30px;padding:9px 18px;font-weight:700;text-align:center}
+.m .join[aria-pressed="true"]{background:var(--ball);color:var(--ink)}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hours{margin-top:28px;border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #D8DAE6;font-variant-numeric:tabular-nums}
+.wa{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.wa .cta{background:var(--court);color:var(--line)}
+footer{background:var(--court);color:var(--line);padding:36px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ball)}
+
+@media (max-width:980px){
+  .hero .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .picto{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav .links a:not(.lang){display:none}
+  .m{grid-template-columns:100px minmax(0,1fr) 110px}
+  .m .lvl{display:none}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .courts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend{display:none}
+  .picto{grid-template-columns:minmax(0,1fr)}
+  .m{grid-template-columns:76px minmax(0,1fr) 92px;gap:12px}
+  .m .when{font-size:18px}
+  nav .cta{display:none}
+  .facts{gap:14px;flex-wrap:nowrap}.facts div{min-width:0;flex:1}.facts b{font-size:24px}.facts span{font-size:13px}
+  .hero h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .court .num{font-size:13px;inset-inline-start:6px;top:3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#arc{display:none}}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">A concept website by Falah Studios. Bandeja is an imaginary club. <a href="https://www.falahstudios.com/#work">See our work</a></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Bandeja Padel Club">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E4F03B"/><circle cx="25" cy="10" r="3.4" fill="#121A4F"/><path d="M24 15 L17 24 L21 30 M17 24 L11 27 M21 18 L29 13 L33 7" stroke="#121A4F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="33.5" cy="5.5" rx="3" ry="3.6" fill="#121A4F" transform="rotate(35 33.5 5.5)"/></svg>
+    <span data-i="brand">BANDEJA</span>
+  </a>
+  <div class="links"><a href="#courts" data-i="nav1">Courts</a><a href="#play" data-i="nav2">Play</a><a href="#matches" data-i="nav3">Open matches</a><button class="lang" id="lang" type="button">عربي</button></div>
+  <a class="cta" href="#courts" data-i="navcta">Book a court</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1 class="x"><span data-i="h1a">Court 4 is free at</span> <span class="slot" id="heroSlot">7:30 PM</span></h1>
+    <p class="lead" data-i="lead">Six glass courts on Al Reem Island, open 6 AM to 1 AM. Pick a court, pick a time, split the bill with your three friends.</p>
+    <div class="facts">
+      <div><b>6</b><span data-i="f1">glass courts</span></div>
+      <div><b>19</b><span data-i="f2">hours a day</span></div>
+      <div><b>3</b><span data-i="f3">taps to book</span></div>
+    </div>
+  </div>
+
+  <section class="map" id="courts" aria-labelledby="mapTitle">
+    <div class="map-top"><b id="mapTitle" data-i="tonight">Tonight</b><div class="legend"><span><i style="background:#E4F03B"></i><span data-i="lfree">Free</span></span><span><i style="background:#7E8CC9"></i><span data-i="lbusy">Booked</span></span></div></div>
+    <div class="courts" id="courtGrid"></div>
+    <svg id="arc" aria-hidden="true"></svg>
+    <div class="book" aria-live="polite">
+      <h2 id="bookTitle"></h2>
+      <div class="times" id="times" role="group" aria-labelledby="bookTitle"></div>
+      <div class="split">
+        <div class="sum" id="sum"></div>
+        <div class="players" role="group" aria-label="Players"><span data-i="split">Split</span><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="4" aria-pressed="true">4</button></div>
+        <button class="cta" id="bookBtn" type="button"></button>
+      </div>
+      <div class="done" id="done"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#121A4F"/><path d="M8 14.5l4 4 8-9" stroke="#E4F03B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="doneTxt"></span></div>
+    </div>
+  </section>
+</div></header>
+
+<section class="sec" id="play"><div class="wrap">
+  <h2 class="x" data-i="playH">Come alone. Leave with a match.</h2>
+  <div class="picto">
+    <article>
+      <svg viewBox="0 0 88 88" aria-hidden="true"><rect x="8" y="22" width="72" height="44" rx="3" fill="none" stroke="#2347C6" stroke-width="6"/><path d="M44 22v44M26 22v44M62 22v44" stroke="#2347C6" stroke-width="4"/><circle cx="67" cy="33" r="7" fill="#E4F03B" stroke="#121A4F" stroke-width="3"/></svg>
+      <h3 data-i="p1h">Book a court</h3><p data-i="p1p">See every free court for the next 7 days and book in seconds.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="24" cy="22" r="8" fill="#121A4F"/><circle cx="64" cy="22" r="8" fill="#121A4F"/><path d="M24 34v24M14 46l10-8 10 8M24 58l-8 18M24 58l8 18M64 34v24M54 46l10-8 10 8M64 58l-8 18M64 58l8 18" stroke="#121A4F" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="44" cy="40" r="6" fill="#E4F03B" stroke="#121A4F" stroke-width="3"/></svg>
+      <h3 data-i="p2h">Find a match</h3><p data-i="p2p">Join an open game with players at your level, day or night.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="30" cy="16" r="8" fill="#121A4F"/><path d="M30 28v26M30 54l-10 22M30 54l10 22M30 34l20 -10" stroke="#121A4F" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 24l12-14" stroke="#121A4F" stroke-width="6" stroke-linecap="round"/><ellipse cx="66" cy="8" rx="6" ry="7" fill="#2347C6" transform="rotate(40 66 8)"/><path d="M58 50h22M58 60h16M58 70h20" stroke="#2347C6" stroke-width="5" stroke-linecap="round"/></svg>
+      <h3 data-i="p3h">Coaching</h3><p data-i="p3p">Private and group lessons, from your first serve to the bandeja.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="30" fill="none" stroke="#2347C6" stroke-width="6"/><path d="M44 24v20l14 8" stroke="#121A4F" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="72" cy="18" r="8" fill="#E4F03B" stroke="#121A4F" stroke-width="3"/></svg>
+      <h3 data-i="p4h">Ladies' mornings</h3><p data-i="p4p">Courts 5 and 6 are for women only, Sunday to Thursday, 8 to 11 AM.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec matches" id="matches"><div class="wrap">
+  <div class="head"><h2 class="x" data-i="mH">They need a fourth.</h2><p data-i="mP">Open matches tonight. Join one and the court is already paid for your share.</p></div>
+  <div class="mlist" id="mlist"></div>
+</div></section>
+
+<section class="sec visit"><div class="wrap">
+  <div><h2 class="x" data-i="vH">Al Reem Island. Free parking.</h2>
+    <div class="wa"><a class="cta big" href="#courts" data-i="vcta">Book a court</a><a class="cta big" style="background:transparent;border:3px solid var(--ink);color:var(--ink)" href="#" data-i="vwa" onclick="return false">Message us on WhatsApp</a></div></div>
+  <div class="hours" aria-label="Opening hours">
+    <div><span data-i="d1">Sunday to Thursday</span><span>6 AM – 1 AM</span></div>
+    <div><span data-i="d2">Friday and Saturday</span><span>7 AM – 2 AM</span></div>
+    <div><span data-i="d3">Ladies' mornings</span><span>8 – 11 AM</span></div>
+    <div><span data-i="d4">Court price, 90 minutes</span><span data-i="d4v">AED 240</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span data-i="foot">Bandeja Padel Club is a concept by Falah Studios. The club, prices and players are made up.</span><a href="https://www.falahstudios.com" data-i="footl">Made by Falah Studios</a></div></footer>
+
+<script>
+(() => {
+  const T = {
+    en: {},
+    ar: {
+      concept: 'موقع تجريبي من فلاح ستوديوز. بانديخا نادي خيالي. <a href="https://www.falahstudios.com/ar/#work">شوف أعمالنا</a>',
+      brand: "بانديخا", nav1: "الملاعب", nav2: "العب", nav3: "مباريات مفتوحة", navcta: "احجز ملعب",
+      h1a: "ملعب 4 فاضي الساعة", lead: "ستة ملاعب زجاجية في جزيرة الريم، من 6 الصبح لين 1 بالليل. اختر الملعب والوقت، وقسّم الحساب مع ربعك.",
+      f1: "ملاعب زجاجية", f2: "ساعة في اليوم", f3: "كبسات للحجز", tonight: "الليلة", lfree: "فاضي", lbusy: "محجوز", split: "قسّم على",
+      playH: "تعال بروحك، واطلع بمباراة.", p1h: "احجز ملعب", p1p: "شوف كل الملاعب الفاضية للأسبوع الجاي واحجز في ثواني.",
+      p2h: "لقى مباراة", p2p: "انضم لمباراة مفتوحة مع لاعبين بنفس مستواك، بالليل أو بالنهار.", p3h: "تدريب", p3p: "دروس خاصة وجماعية، من أول إرسال لين البانديخا.",
+      p4h: "صباحات السيدات", p4p: "ملعب 5 و6 للسيدات فقط، من الأحد للخميس، من 8 لين 11 الصبح.",
+      mH: "يبون رابع.", mP: "مباريات مفتوحة الليلة. انضم لوحدة ونصيبك من الملعب مدفوع.",
+      vH: "جزيرة الريم. مواقف مجانية.", vcta: "احجز ملعب", vwa: "راسلنا على واتساب",
+      d1: "الأحد إلى الخميس", d2: "الجمعة والسبت", d3: "صباحات السيدات", d4: "سعر الملعب، 90 دقيقة", d4v: "240 درهم",
+      foot: "نادي بانديخا للبادل فكرة تجريبية من فلاح ستوديوز. النادي والأسعار واللاعبين كلهم خيال.", footl: "من تصميم فلاح ستوديوز",
+    },
+  };
+  const S = {
+    en: { court: (n) => `Court ${n}`, pick: (n) => `Court ${n}: pick a time`, each: (p, n) => n === 1 ? "You pay" : `Each of ${n} pays`, aed: (v) => `AED ${v}`,
+          book: (n, t) => `Book court ${n} at ${t}`, choose: "Choose a time", done: (n, t) => `Booked: court ${n}, tonight at ${t}. The details are on your WhatsApp.`,
+          free: "free", busy: "booked", seats: (o) => `${o} spot${o > 1 ? "s" : ""} open`, join: "Join", joined: "You're in", lvl: (l) => `Level ${l}` },
+    ar: { court: (n) => `ملعب ${n}`, pick: (n) => `ملعب ${n}: اختر الوقت`, each: (p, n) => n === 1 ? "تدفع" : `كل واحد من ${n} يدفع`, aed: (v) => `${v} درهم`,
+          book: (n, t) => `احجز ملعب ${n} الساعة ${t}`, choose: "اختر الوقت", done: (n, t) => `تم الحجز: ملعب ${n} الليلة الساعة ${t}. التفاصيل على واتسابك.`,
+          free: "فاضي", busy: "محجوز", seats: (o) => `${o === 1 ? "مكان واحد فاضي" : "مكانين فاضيين"}`, join: "انضم", joined: "انضميت", lvl: (l) => `مستوى ${l}` },
+  };
+  let lang = "en";
+  document.querySelectorAll("[data-i]").forEach((el) => (T.en[el.dataset.i] = el.innerHTML));
+
+  const COURTS = [1, 2, 3, 4, 5, 6];
+  const BUSY = { 1: true, 3: true, 6: true };
+  const SLOTS = ["6:00 PM", "7:30 PM", "9:00 PM", "10:30 PM", "12:00 AM"];
+  const TAKEN = { 2: ["6:00 PM", "9:00 PM"], 4: ["6:00 PM"], 5: ["7:30 PM", "10:30 PM"] };
+  const arT = (t) => t.replace("PM", "م").replace("AM", "ص");
+  const state = { court: 4, time: "7:30 PM", split: 4, booked: false };
+  const MATCHES = [
+    { t: "8:00 PM", c: 2, lvl: "2.5–3", have: ["SK", "RM", "AH"] },
+    { t: "9:00 PM", c: 5, lvl: "3.5–4", have: ["LN", "OB"] },
+    { t: "10:30 PM", c: 4, lvl: "2–2.5", have: ["FA", "JM", "HS"] },
+  ];
+
+  const courtSVG = () => `<svg viewBox="0 0 200 100" aria-hidden="true">
+    <rect class="turf" x="0" y="0" width="200" height="100" rx="4" fill="#2A4FD3"/>
+    <rect x="2" y="2" width="196" height="96" rx="3" fill="none" stroke="#A9CBEA" stroke-width="3" stroke-dasharray="0"/>
+    <g stroke="#F6F6EF" stroke-width="1.6" fill="none"><rect x="8" y="8" width="184" height="84"/><line x1="100" y1="6" x2="100" y2="94" stroke-width="2.6"/>
+    <line x1="38.5" y1="8" x2="38.5" y2="92"/><line x1="161.5" y1="8" x2="161.5" y2="92"/><line x1="38.5" y1="50" x2="161.5" y2="50"/></g></svg>`;
+
+  const grid = document.getElementById("courtGrid");
+  function renderCourts() {
+    const s = S[lang];
+    grid.innerHTML = COURTS.map((n) => {
+      const busy = BUSY[n], on = n === state.court;
+      return `<button type="button" class="court ${busy ? "busy" : "free"} ${on ? "on" : ""}" data-c="${n}" ${busy ? "disabled" : ""} aria-pressed="${on}" aria-label="${s.court(n)}, ${busy ? s.busy : s.free}">
+        ${courtSVG()}<span class="num">${lang === "ar" ? n : n}</span><span class="tag">${busy ? s.busy : s.free}</span></button>`;
+    }).join("");
+    grid.querySelectorAll(".court.free").forEach((b) => b.addEventListener("click", () => {
+      state.court = +b.dataset.c; state.booked = false;
+      if ((TAKEN[state.court] || []).includes(state.time)) state.time = null;
+      render();
+    }));
+  }
+  function renderTimes() {
+    const s = S[lang], el = document.getElementById("times");
+    el.innerHTML = SLOTS.map((t) => {
+      const taken = (TAKEN[state.court] || []).includes(t);
+      return `<button type="button" data-t="${t}" ${taken ? "disabled" : ""} aria-pressed="${t === state.time}">${lang === "ar" ? arT(t) : t}</button>`;
+    }).join("");
+    el.querySelectorAll("button:not(:disabled)").forEach((b) => b.addEventListener("click", () => { state.time = b.dataset.t; state.booked = false; render(); }));
+  }
+  function render() {
+    const s = S[lang], t = state.time ? (lang === "ar" ? arT(state.time) : state.time) : "";
+    renderCourts(); renderTimes();
+    document.getElementById("bookTitle").textContent = s.pick(state.court);
+    const each = Math.round(240 / state.split);
+    document.getElementById("sum").innerHTML = `${s.each(240, state.split)}<b>${s.aed(each)}</b>`;
+    document.querySelectorAll(".players button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.n === state.split));
+    const btn = document.getElementById("bookBtn");
+    btn.disabled = !state.time; btn.textContent = state.time ? s.book(state.court, t) : s.choose;
+    const d = document.getElementById("done"); d.classList.toggle("show", state.booked);
+    document.getElementById("doneTxt").textContent = state.booked ? s.done(state.court, t) : "";
+    document.getElementById("heroSlot").textContent = lang === "ar" ? arT("7:30 PM") : "7:30 PM";
+    renderMatches();
+  }
+  function renderMatches() {
+    const s = S[lang];
+    document.getElementById("mlist").innerHTML = MATCHES.map((m, i) => {
+      const open = 4 - m.have.length;
+      const seats = m.have.map((x) => `<i>${x}</i>`).join("") + Array(open).fill('<i class="open"></i>').join("");
+      return `<div class="m"><span class="when">${lang === "ar" ? arT(m.t) : m.t}</span>
+        <div class="who"><div class="seats">${seats}</div><span>${s.court(m.c)} · ${s.seats(open)}</span></div>
+        <span class="lvl">${s.lvl(m.lvl)}</span>
+        <button type="button" class="join" data-m="${i}" aria-pressed="${!!m.joined}">${m.joined ? s.joined : s.join}</button></div>`;
+    }).join("").replaceAll(" · ", lang === "ar" ? "، " : ", ");
+    document.querySelectorAll(".join").forEach((b) => b.addEventListener("click", () => { const m = MATCHES[+b.dataset.m]; m.joined = !m.joined; renderMatches(); }));
+  }
+  document.querySelectorAll(".players button").forEach((b) => b.addEventListener("click", () => { state.split = +b.dataset.n; render(); }));
+  document.getElementById("bookBtn").addEventListener("click", () => { if (state.time) { state.booked = true; render(); } });
+  document.getElementById("lang").addEventListener("click", () => {
+    lang = lang === "en" ? "ar" : "en";
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach((el) => { const v = T[lang][el.dataset.i]; if (v != null) el.innerHTML = v; });
+    document.getElementById("lang").textContent = lang === "ar" ? "English" : "عربي";
+    render();
+  });
+  if (new URLSearchParams(location.search).get("lang") === "ar") document.getElementById("lang").click(); else render();
+
+  // the one orchestrated moment: a ball flies a bandeja arc and lands on the free court
+  const arc = document.getElementById("arc");
+  function flyBall(t0) {
+    const c = grid.querySelector(`[data-c="${state.court}"]`), m = document.querySelector(".map");
+    if (!c || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const mr = m.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    const x1 = cr.left - mr.left + cr.width * 0.72, y1 = cr.top - mr.top + cr.height * 0.5;
+    const x0 = lang === "ar" ? mr.width + 40 : -40, y0 = y1 + 120, cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 220;
+    arc.setAttribute("viewBox", `0 0 ${mr.width} ${mr.height}`);
+    arc.innerHTML = `<path id="trail" d="M${x0},${y0} Q${cx},${cy} ${x1},${y1}" fill="none" stroke="#E4F03B" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/><circle id="ball" r="9" fill="#E4F03B" stroke="#121A4F" stroke-width="2.5"/>`;
+    const path = arc.querySelector("#trail"), ball = arc.querySelector("#ball"), L = path.getTotalLength();
+    path.style.strokeDashoffset = 0;
+    const D = 1400;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      const pt = path.getPointAtLength(L * e);
+      ball.setAttribute("cx", pt.x); ball.setAttribute("cy", pt.y);
+      path.style.opacity = p < 1 ? 0.9 : 0.9 * Math.max(0, 1 - (now - t0 - D) / 600);
+      if (p >= 1) { c.animate([{ transform: "translateY(-3px) scale(1)" }, { transform: "translateY(-3px) scale(1.04)" }, { transform: "translateY(-3px) scale(1)" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+      if (now - t0 < D + 600) requestAnimationFrame(step); else arc.innerHTML = "";
+    };
+    requestAnimationFrame(step);
+  }
+  window.__bandejaFly = () => flyBall(performance.now());
+  if (window.self === window.top) document.fonts.ready.then(() => setTimeout(() => flyBall(performance.now()), 450)); // framed (e.g. our showcase video): the host draws the ball
+})();
+</script>
+</body>
+</html>
